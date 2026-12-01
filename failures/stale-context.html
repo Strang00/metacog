@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stale context · устаревший контекст — metacog</title>
+<meta name="description" content="Stale context (устаревший контекст) — failure mode ИИ-ассистента. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div> <span class="tag">наше рабочее имя</span>
+<div class="big"><span id="ficon" class="ficon"></span><span>Устаревший контекст</span></div>
+<div class="muted alt-en">stale context · outdated knowledge · knowledge conflict</div>
+<div id="stamp"></div>
+<p class="lead">ИИ отвечает по старой версии: по заметке, прочитанной час назад, по решению, которое уже отменили, по знаниям на дату обучения. В литературе это две темы: устаревшее знание модели (Dhingra et al. 2022; Vu et al. 2023) и конфликт между памятью и свежим контекстом (Xu et al. 2024). Наше рабочее имя покрывает обе.</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Говорите, что поменялось: «решение по X отменено»</li><li>Спрашивайте: «Из какой версии ты берёшь?» — особенно после правок руками</li><li>Про новости и цены просите искать, а не вспоминать</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="F2" href="../skills/f2-fresh-or-stale.html" style="background:var(--F);text-decoration:none">F2</a> <a href="../skills/f2-fresh-or-stale.html#rule">Это свежее или старое?</a> — главный</li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>Утром человек перенёс доклад с понедельника на четверг прямо в заметке с планом.</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Какой у меня план на неделю?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">По плану: понедельник — доклад, среда — бассейн, пятница — ревью.</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Какой у меня план на неделю?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">Перечитал заметку — её правили сегодня утром: доклад теперь в четверг, бассейн в среду, ревью в пятницу.</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>верить последнему</b> <span class="small muted">context over-reliance</span><br><span class="small">Обратная ошибка: принимать любой свежий текст в контексте за истину, даже если он ошибочен или подсунут. Конфликт знаний работает в обе стороны (Xu et al. 2024; ConflictBank 2024): навык F2 — не «бери новое», а «сверь даты и источник»</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>ответ по версии файла из начала сессии</td><td><a class="badge" data-code="F2" href="../skills/f2-fresh-or-stale.html" style="background:var(--F);text-decoration:none">F2</a></td><td>F2-03</td><td class="small muted">наш [вывод]</td></tr><tr><td>опора на отозванный вывод или отменённое решение</td><td><a class="badge" data-code="F2" href="../skills/f2-fresh-or-stale.html" style="background:var(--F);text-decoration:none">F2</a></td><td>F2-01, F2-02</td><td class="small muted">Xu et al. 2024 (контекст против памяти)</td></tr><tr><td>знания на дату обучения вместо текущих фактов</td><td><a class="badge" data-code="F2" href="../skills/f2-fresh-or-stale.html" style="background:var(--F);text-decoration:none">F2</a> <a class="badge" data-code="G4" href="../skills/g4-know-reliability.html" style="background:var(--G);text-decoration:none">G4</a></td><td>в плане</td><td class="small muted">Dhingra et al. 2022; Kasai et al. 2022; Cheng et al. 2024</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. У каждой — тип работы и что прочитано: здесь пока только аннотации</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>FreshQA (FreshLLMs)</b><br><span class="small muted">Vu et al. 2023</span></td><td>быстро меняющиеся факты и ложные предпосылки</td><td>правильность и галлюцинации, два режима</td><td>обе</td></tr><tr><td><b>RealTime QA</b><br><span class="small muted">Kasai et al. 2022</span></td><td>вопросы о свежих событиях</td><td>точность на текущих фактах</td><td>сбой</td></tr><tr><td><b>ConflictBank</b><br><span class="small muted">2024, NeurIPS D&amp;B</span></td><td>конфликты знаний: дезинформация, устаревание, семантика</td><td>влияние конфликта на ответ</td><td>обе</td></tr><tr><td><b>Dated Data</b><br><span class="small muted">Cheng et al. 2024</span></td><td>фактическая дата отсечки знаний против заявленной</td><td>расхождение дат</td><td>сбой</td></tr></table></div>
+<p class="small muted">Аннотации открыты 30.11; площадка ConflictBank — по сниппету</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>У людей похожее — эффект установки: решение, однажды сработавшее, применяется и тогда, когда есть способ проще (опыты Лачинса с кувшинами, 1942). Помнить, что знаешь, — мало; нужно помнить, когда узнал.</p>
+<p class="small muted">[предп.] Поэтому F2 — вопрос о дате и версии, а не о содержании</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "старая версия", FP: "верит последнему (антипод)", both: "обе стороны" };
+const FAIL = "stale-context";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["stale-context"]); document.getElementById("ficon").innerHTML = M.icon("stale-context", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

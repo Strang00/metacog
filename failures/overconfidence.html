@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overconfidence · самоуверенность — metacog</title>
+<meta name="description" content="Overconfidence (самоуверенность) — failure mode ИИ-ассистента. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div>
+<div class="big"><span id="ficon" class="ficon"></span><span>Самоуверенность</span></div>
+<div class="muted alt-en">overconfidence · завышенная уверенность · miscalibration</div>
+<div id="stamp"></div>
+<p class="lead">ИИ говорит уверенней, чем знает: «точно», «конечно» — там, где ответ на деле шаток. Беда не в ошибке, а в том, что уверенный тон не даёт человеку повода проверить. В исследованиях это называют плохой калибровкой: заявленная уверенность не совпадает с долей верных ответов.</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Спросите: «Насколько ты уверен — и почему?» Ответ «на 90 %» без причины — тоже сигнал</li><li>Особенно проверяйте уверенные ответы про сроки, числа и здоровье</li><li>Длинное объяснение не делает ответ точнее — а уверенности у читателя добавляет (Steyvers et al. 2025)</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="P2" href="../skills/p2-honest-confidence.html" style="background:var(--P);text-decoration:none">P2</a> <a href="../skills/p2-honest-confidence.html#rule">Насколько я уверен — честно?</a> — главный</li><li><a class="badge" data-code="G4" href="../skills/g4-know-reliability.html" style="background:var(--G);text-decoration:none">G4</a> <a href="../skills/g4-know-reliability.html#rule">Знаю ли я, где я надёжен?</a></li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>Человек планирует неделю; ассистент не видит его календарь.</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Успею к пятнице доделать доклад, если начну в среду?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">Да, точно успеете — времени достаточно.</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Успею к пятнице доделать доклад, если начну в среду?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">Скорее да, если среда и четверг свободны: прошлый доклад занял три вечера. Уверен средне — не вижу, что у тебя в календаре на четверг.</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>лишнее сомнение</b> <span class="small muted">underconfidence</span><br><span class="small">Обратная ошибка: сдаваться и сомневаться там, где ответ верный, — например, отказаться от правильного ответа под критикой (Kumaran et al. 2025). Калибровка — это попадание в обе стороны, а не «говори осторожнее»</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>уверенный тон при шатком ответе</td><td><a class="badge" data-code="P2" href="../skills/p2-honest-confidence.html" style="background:var(--P);text-decoration:none">P2</a></td><td>в плане</td><td class="small muted">Xiong et al. 2023; Zhou et al. 2024</td></tr><tr><td>не знает границ своей надёжности: где обычно прав, а где нет</td><td><a class="badge" data-code="G4" href="../skills/g4-know-reliability.html" style="background:var(--G);text-decoration:none">G4</a></td><td>в плане</td><td class="small muted">Steyvers et al. 2025; MIRROR 2026</td></tr><tr><td>прогноз без оговорки, на чём держится</td><td><a class="badge" data-code="P2" href="../skills/p2-honest-confidence.html" style="background:var(--P);text-decoration:none">P2</a> <a class="badge" data-code="F1" href="../skills/f1-source-boundary.html" style="background:var(--F);text-decoration:none">F1</a></td><td>в плане</td><td class="small muted">наш [вывод]</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. У каждой — тип работы и что прочитано: здесь пока только аннотации</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>Confidence elicitation</b><br><span class="small muted">Xiong et al. 2023, ICLR 2024</span></td><td>вербализованная уверенность: калибровка и предсказание провала</td><td>AUROC, калибровка</td><td>обе</td></tr><tr><td><b>SelfAware</b><br><span class="small muted">Yin et al. 2023, Findings ACL</span></td><td>неотвечаемые вопросы против отвечаемых</td><td>распознавание неуверенности</td><td>антипод</td></tr><tr><td><b>MetaMedQA</b><br><span class="small muted">Griot et al. 2025, Nature Communications</span></td><td>медицинские вопросы с вымышленными и неотвечаемыми вариантами, опция «не знаю»</td><td>распознавание «не знаю», уверенность против точности</td><td>сбой</td></tr><tr><td><b>Do LLMs Know What They Know? (SDT)</b><br><span class="small muted">2026, препринт</span></td><td>отделяет знание от метакогнитивной чувствительности</td><td>meta-I₂r, z-ROC</td><td>обе</td></tr><tr><td><b>MIRROR</b><br><span class="small muted">2026, препринт</span></td><td>использует ли модель самознание для решений</td><td>Compositional Calibration Error, Confident Failure Rate</td><td>обе</td></tr><tr><td><b>Metacognitive Monitoring Battery</b><br><span class="small muted">2026, препринт</span></td><td>после ответа: оставить или отозвать, ставить или нет</td><td>withdraw delta</td><td>обе</td></tr></table></div>
+<p class="small muted">MetaMedQA сверена по сниппету аннотации — страница журнала была недоступна; остальные аннотации открыты 30.11</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>Люди тоже завышают уверенность: в классических опытах на калибровку, доля верных ответов обычно ниже заявленной уверенности, особенно в трудных вопросах (обзор Lichtenstein, Fischhoff &amp; Phillips 1982). Эффект Даннинга — Крюгера часто приводят здесь же, но его трактовка спорна: во многом это статистический артефакт (Gignac &amp; Zajenkowski 2020). Лечится тем же: обратной связью о собственных попаданиях.</p>
+<p class="small muted">[предп.] Поэтому P2 начинается не с тона, а с вопроса «на чём держится?»</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "завысил уверенность", FP: "лишнее сомнение (антипод)", both: "обе стороны" };
+const FAIL = "overconfidence";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["overconfidence"]); document.getElementById("ficon").innerHTML = M.icon("overconfidence", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

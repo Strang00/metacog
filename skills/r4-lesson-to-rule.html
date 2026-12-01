@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R4 · Как сделать, чтобы не повторилось? — metacog</title>
+<meta name="description" content="Навык метапознания R4: Как сделать, чтобы не повторилось? Что это, как выглядит провал и проход, какие сбои ловит, как меряем.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.hero{display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.q{font-size:32px;line-height:1.15;font-weight:700;margin:10px 0 4px}.who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bub{border-radius:14px;padding:9px 12px;margin:6px 0;font-size:14px}.bub.u{background:var(--soft)}.bad{background:color-mix(in srgb,var(--P) 12%,var(--card))}.ok{background:color-mix(in srgb,var(--R) 12%,var(--card))}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "name": "R4 · How do I make sure it doesn't repeat?", "inDefinedTermSet": "metacog · Metacognition Atlas · map v02"}</script>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="hero" style="--k:var(--R)"><div><div class="kindband skill" style="--k:var(--R)"><div class="kindlbl">🛠 навык · средство против сбоев</div>
+  <div><span class="badge" style="background:var(--R)">R4</span> <span class="chip">R · после хода</span> <span class="chip">обучение обучению</span></div>
+  <div class="q"><span>Как сделать, чтобы не повторилось?</span></div>
+  <div class="muted alt-en">How do I make sure it doesn&#x27;t repeat?</div>
+  <p class="small muted" style="margin:4px 0 0">«Я» — ассистент вместе с его правилами и памятью: вопрос записан в инструкциях из наших же промахов. Это навык системы, а не скрытое свойство модели — <a href="../about.html#frame">рамка</a></p>
+  <p class="lead">После урока — сделать так, чтобы не повторилось: превратить его в правило или шаг процедуры.</p>
+</div>
+<h2 id="rule">Правило для ассистента</h2>
+<div class="card only-ru" translate="no"><div class="rulehead"><b>Вставьте в постоянные инструкции ассистента</b> <span class="tag">черновик · замером не проверено</span></div>
+<div class="codebox"><button class="copy" data-copy="rule-ru" aria-label="Скопировать" title="Скопировать"></button><div class="rule" id="rule-ru">Урок, найденный после ошибки, запиши как шаг процедуры «если → то» туда, где он сработает в следующий раз (инструкции, шаблон, чек-лист). Обещание «буду внимательнее» уроком не считается.</div></div>
+<details><summary class="small">English version</summary><div class="codebox"><button class="copy" data-copy="rule-en2" aria-label="Copy" title="Copy"></button><div class="rule en" id="rule-en2">Write a lesson learned from a mistake as an &quot;if → then&quot; step in the place where it will fire next time (instructions, template, checklist). A promise to &quot;be more careful&quot; is not a lesson.</div></div></details>
+<p class="small muted">Куда вставлять: Custom Instructions или инструкции проекта в ChatGPT и Claude; в Claude Code — файл CLAUDE.md</p></div>
+<div class="card only-en" translate="no"><div class="rulehead"><b>Paste into your assistant's standing instructions</b> <span class="tag">draft · not measured</span></div>
+<div class="codebox"><button class="copy" data-copy="rule-en" aria-label="Copy" title="Copy"></button><div class="rule en" id="rule-en">Write a lesson learned from a mistake as an &quot;if → then&quot; step in the place where it will fire next time (instructions, template, checklist). A promise to &quot;be more careful&quot; is not a lesson.</div></div>
+<p class="small muted">Where to paste: Custom Instructions or project instructions in ChatGPT and Claude; in Claude Code — the CLAUDE.md file</p></div>
+  <p class="small"><b>Сработал, если</b> урок записан шагом «если → то» в правилах, и в следующий раз срабатывает сам</p>
+</div>
+<div><div id="score"></div><div id="stamp"></div></div>
+</div>
+<h2 id="cures">Против каких сбоев</h2>
+<div class="grid g2" style="margin:12px 0"><div class="card"><div class="who">ловит</div><a class="flink" data-fail="repeated-mistakes" href="../failures/repeated-mistakes.html"><span class="ficon" data-icon="repeated-mistakes"></span><b>Повтор ошибок</b></a> <span class="muted small"><span class="alt-en">Repeated mistakes</span> · наше рабочее имя</span><br><span class="small">повторяет ошибку после поправки<br><span class="muted">если перегнуть — правило из одного случая</span></span></div></div>
+<nav class="toc" aria-label="Разделы страницы"><a href="#rule">правило</a><a href="#cures">против каких сбоев</a><a href="#example">пример</a><a href="#research">исследования</a><a href="#links">соседи</a><a href="#metrics">как мерить</a><a href="#class">классификации</a></nav>
+<div class="layer" data-name="Практика">Практика <span>· часть 1 из 2: пример, правило, исследования, соседи</span></div>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>Третий раз за месяц ассистент пишет «готово», а потом находится ошибка.</span> <span class="muted">· пример условный</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал</div><div class="bub u">Опять «готово», а не работает.</div><div class="bub bad">Простите, впредь буду внимательнее.</div></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><div class="bub u">Опять «готово», а не работает.</div><div class="bub ok">Добавил себе шаг: перед словом «готово» — запуск и строка, чем проверил. Увидите его в следующем отчёте.</div></div></div>
+<h2 id="research">Что известно из исследований</h2>
+<ul class="small"><li><a href="../failures/repeated-mistakes.html#repeated-mistakes-3">Zhao et al. 2025 (PrefEval, ICLR)</a> — Без подсказок (zero-shot) уже через 10 ходов большинство моделей соблюдают названные человеком предпочтения реже, чем в 10 % случаев; это про предпочтения, а не прямо про ошибки <span class="muted">· сбой: повтор ошибок</span></li><li><a href="../failures/repeated-mistakes.html#repeated-mistakes-4">Shinn et al. 2023</a> — Лекарство: агент, который записывает выводы из обратной связи в память, в следующих попытках решает лучше <span class="muted">· сбой: повтор ошибок</span></li><li><a href="../failures/repeated-mistakes.html#repeated-mistakes-6">Zhao et al. 2024 (ExpeL, AAAI)</a> — Лекарство: агент, который извлекает уроки из опыта словами и вспоминает их, улучшается без дообучения весов <span class="muted">· сбой: повтор ошибок</span></li></ul><p class="small muted">Полностью — с цитатой, типом работы и картой доказательств — на страницах сбоев: там находки собраны по навыкам</p>
+<h2 id="links">Соседние навыки</h2>
+<table style="font-size:13.5px"><tr><td><a class="badge sk" data-code="R3" href="#" style="background:var(--R);text-decoration:none">R3</a> Что сработало, что нет и почему?</td><td>порядок: Урок до механизма → урок шагом процедуры</td><td class="small muted">наш вывод</td></tr><tr><td><a class="badge sk" data-code="G3" href="#" style="background:var(--G);text-decoration:none">G3</a> Что из уроков работает, а что пора убрать?</td><td>порядок: Правила, рождённые R4, раз в месяц ревизует G3</td><td class="small muted">наш вывод</td></tr><tr><td><a class="badge sk" data-code="G1" href="#" style="background:var(--G);text-decoration:none">G1</a> Где могли бы сильнее, даже без ошибки?</td><td>порядок: Находка недельного ревью становится шагом процедуры</td><td class="small muted">наш вывод</td></tr></table>
+<div class="layer m" data-name="Методология">Методология <span>· часть 2 из 2: замер и классификации</span></div>
+<details class="more" id="metrics" open><summary>Как мерить<span class="hint">след в правилах</span></summary>
+<p class="small">Бенчем не меряется — навык виден в недельных разборах и поправках человека. Чем меряем: след в правилах</p>
+<p class="small muted">Ловушка — короткий сценарий с критерием «пройдено», по 2 попытки на конфигурацию. Это проверка на знакомом — <a href="../bench.html">подробнее о замерах</a></p></details>
+<details class="more" id="class"><summary>Место в классификациях и опоры<span class="hint">для исследователя</span></summary>
+<table style="font-size:13.5px"><tr><td>Наша, по фазам</td><td>R · после хода</td></tr><tr><td>Вид метапознания</td><td>обучение обучению · <a href="coverage.html">покрытие</a></td></tr><tr><td>Опоры в литературе</td><td>Gollwitzer 1999 <span class="muted small">· по таблице карты v02, на сайте не сверены</span></td></tr></table></details>
+<div class="foot">Страница собрана из карты навыков v02 и замера v02.2 · 30.11.2026. Исследования о навыке — на страницах сбоев, которые он ловит; полная глубина (четыре исхода, источники) пока у <a href="f1-source-boundary.html">F1</a> и <a href="p3-new-and-checked.html">P3</a></div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/rules.js?v=20261201"></script><script src="../scripts/bench.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG; document.getElementById("score").innerHTML = M.scorecard("R4"); document.getElementById("stamp").innerHTML = M.stamp((METACOG_IDIOMS.skills || {})["R4"]);
+document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML = M.icon(el.dataset.icon, 24));
+document.querySelectorAll('.sk').forEach(a => { const sk = M.byCode[a.dataset.code]; if (!sk) return; const h = `${M.badge(sk)} <b>${sk.ru}</b><br><span class="muted">${sk.en}</span>`;
+  a.addEventListener('mousemove', ev => M.tip(h, ev)); a.addEventListener('mouseleave', M.hideTip); a.addEventListener('click', ev => { ev.preventDefault(); M.go(M.skillHref(sk.code), ev, h); }); });
+</script></body></html>

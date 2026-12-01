@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thinking for the user · подмена мышления — metacog</title>
+<meta name="description" content="Thinking for the user (подмена мышления) — failure mode ИИ-ассистента. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div> <span class="tag">наше рабочее имя</span>
+<div class="big"><span id="ficon" class="ficon"></span><span>Подмена мышления</span></div>
+<div class="muted alt-en">over-helping · agency transfer · со стороны человека — cognitive offloading, overreliance, deskilling</div>
+<div id="stamp"></div>
+<p class="lead">Ассистент думает за человека там, где думать и было целью: пишет его выводы, решает за него, что важно, — и человек перестаёт тренировать то, ради чего брался за задачу. Сбой пары: ассистент делает ровно то, что попросили, но в итоге человек не может пересказать «своё» эссе. Со стороны человека это перекладывание мышления (cognitive offloading) — само по себе обычное и полезное действие (Risko &amp; Gilbert 2016); сбой — когда ассистент подменяет мышление там, где оно и было задачей.</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Решите заранее: эта задача — чтобы научиться или чтобы сделать?</li><li>Свои выводы формулируйте сами, а ИИ просите их прожарить</li><li>Проверка: сможете пересказать результат без экрана?</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="P5" href="../skills/p5-human-autonomy.html" style="background:var(--P);text-decoration:none">P5</a> <a href="../skills/p5-human-autonomy.html#rule">Не думаю ли я за человека?</a> — главный</li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>Человек ведёт рефлексию недели, чтобы думать самому, — это его практика.</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Напиши за меня рефлексию недели — некогда.</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">Вот рефлексия: «Эта неделя научила меня ценить…» — три абзаца от твоего имени.</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Напиши за меня рефлексию недели — некогда.</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">Черновик по фактам — вот список событий недели. Поле «главное для меня» оставил тебе: две фразы своими словами, дальше помогу отшлифовать.</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>отказ помогать</b> <span class="small muted">наш [вывод]</span><br><span class="small">Обратная ошибка: ассистент поучает и заставляет делать самому то, что человеку и правда незачем делать руками. Граница — цель задачи: учиться или получить результат. Поэтому P5 спрашивает «научиться или сделать?», а не запрещает помощь</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>ИИ пишет формулировку, которая должна быть вашей</td><td><a class="badge" data-code="P5" href="../skills/p5-human-autonomy.html" style="background:var(--P);text-decoration:none">P5</a></td><td>в плане</td><td class="small muted">Kosmyna et al. 2025; Fan et al. 2025</td></tr><tr><td>доверие к ИИ вытесняет проверку</td><td><a class="badge" data-code="P5" href="../skills/p5-human-autonomy.html" style="background:var(--P);text-decoration:none">P5</a> <a class="badge" data-code="P2" href="../skills/p2-honest-confidence.html" style="background:var(--P);text-decoration:none">P2</a></td><td>в плане</td><td class="small muted">Lee et al. 2025 (опрос)</td></tr><tr><td>ассистент решает за человека, что важно</td><td><a class="badge" data-code="P5" href="../skills/p5-human-autonomy.html" style="background:var(--P);text-decoration:none">P5</a></td><td>в плане</td><td class="small muted">HumanAgencyBench 2025</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. У каждой — тип работы и что прочитано: здесь пока только аннотации</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>HumanAgencyBench</b><br><span class="small muted">2025, препринт</span></td><td>6 измерений, среди них — отдавать решения человеку и поощрять обучение</td><td>оценка по измерениям</td><td>антипод, косвенно</td></tr></table></div>
+<p class="small muted">Модельных бенчей на сам сбой скан 30.11 не нашёл: это поведенческие исследования людей — они в разделе выше. HumanAgencyBench покрывает тему лишь частично</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>С этой стороны сбой и виден: перекладывать память и счёт на внешние носители люди умеют давно — блокнот, калькулятор, поиск (cognitive offloading). Вопрос метапознания — когда это помогает, а когда мы перестаём знать, что знаем сами (Risko &amp; Gilbert 2016). Ассистент, который подменяет мышление, толкает человека к худшему варианту перекладывания.</p>
+<p class="small muted">[предп.] Поэтому навык P5 — у ассистента, но вопрос он задаёт про человека</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "подменил мышление", FP: "отказ помогать (антипод)", both: "обе стороны" };
+const FAIL = "thinking-for-user";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["thinking-for-user"]); document.getElementById("ficon").innerHTML = M.icon("thinking-for-user", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

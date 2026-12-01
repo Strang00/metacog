@@ -1,0 +1,43 @@
+metacog — Metacognition Atlas
+Copyright (c) 2026 Sergey Arkhipov
+
+This repository contains two kinds of material under two licenses.
+
+1. Content — texts, skill and failure descriptions, rules for assistants,
+   diagrams and data (page texts, scripts/data.js, scripts/rules.js,
+   scripts/bench.js, scripts/idioms.js, scripts/claims_failures.js,
+   scripts/i18n_en.js, img/*.png):
+   Creative Commons Attribution 4.0 International (CC BY 4.0)
+   https://creativecommons.org/licenses/by/4.0/
+   You may share and adapt it for any purpose, including commercially,
+   if you give appropriate credit: "metacog — Metacognition Atlas,
+   Sergey Arkhipov, https://strang00.github.io/metacog", provide a link
+   to the license and indicate if changes were made.
+
+2. Code — JavaScript and CSS that render the site (scripts/common.js,
+   scripts/atlas.js, scripts/icons.js, style.css and the <script>
+   blocks inside the pages):
+   MIT License
+
+   Permission is hereby granted, free of charge, to any person obtaining
+   a copy of this software and associated documentation files (the
+   "Software"), to deal in the Software without restriction, including
+   without limitation the rights to use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to
+   the following conditions:
+
+   The above copyright notice and this permission notice shall be
+   included in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Not covered by either license: the author's photo (img/author.jpg) —
+all rights reserved. Quotations from third-party papers remain the
+property of their authors and are used for citation.

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Источники — metacog</title>
+<meta name="description" content="Все работы, на которые опирается сайт metacog: обзор Liu et al. 2026, исследования сбоев ИИ, психология метапознания. Что прочитано и где используется.">
+<link rel="stylesheet" href="style.css?v=20261201">
+<style>.src{display:grid;grid-template-columns:1fr minmax(0,240px);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media(max-width:640px){.src{grid-template-columns:1fr}}.src .use a{margin-right:4px}.big{border:2px solid var(--ink2)}</style></head>
+<body data-tabs="about"><div class="wrap">
+<div class="top"></div>
+<h1>Источники</h1>
+<p class="lead">Работы, на которые опирается сайт. У каждой — что прочитано и где она используется. Находки чужих работ живут на страницах сбоев, сгруппированные по навыкам; здесь — общий список.</p>
+<div class="card big" style="margin:14px 0"><div class="small muted">ГЛАВНЫЙ ОБЗОР</div>
+<h2 style="margin:4px 0">Liu et al. 2026 · Metacognition in LLMs: Foundations, Progress, and Opportunities</h2>
+<p class="small"><a href="https://arxiv.org/abs/2607.11881">arXiv:2607.11881</a> · обзор</p>
+<p>Самый полный на сегодня обзор метапознания языковых моделей. Из него взяты три опоры сайта: метакогнитивное знание — декларативное, процедурное, условное (§2, вслед за Flavell 1979); цикл мониторинга и контроля (рис. 1, по Nelson & Narens 1990); точность мониторинга отдельно от калибровки (§4).</p>
+<p class="small"><b>Чего в обзоре нет:</b> готовой таксономии «знание · мониторинг · контроль · обучение» — строки <a href="skills/coverage.html">покрытия</a> собраны нами из его частей. Обучение обучению — у обзора среди будущих направлений (§9).</p>
+<p class="small muted">[факт] §2, §4 и рис. 1 прочитаны 30.11 · §9 прочитан 30.11</p></div>
+<h2 id="basis">Обзор коротко: на чём стоит карта и что мы взяли</h2>
+<div class="card small"><div style="overflow-x:auto"><table style="font-size:13px;margin:6px 0 0"><tr><th>Работа</th><th>Что говорит</th><th>Что взяли</th></tr>
+<tr><td>Flavell 1979</td><td>метапознание — знание о своём познании и его регуляция</td><td>само понятие; строки «знание»</td></tr>
+<tr><td>Nelson &amp; Narens 1990</td><td>мета-уровень получает сигнал (мониторинг) и посылает решение (контроль)</td><td>каждый навык — пара «заметить → сделать», стрелки ↑↓</td></tr>
+<tr><td>Schraw &amp; Dennison 1994</td><td>знание; регуляция: план, мониторинг, отладка, оценка</td><td>строки «Покрытия»</td></tr>
+<tr><td>Zimmerman 2000</td><td>саморегуляция по фазам: подготовка, исполнение, самооценка</td><td>фазы F, P, R; G — наша</td></tr>
+<tr><td>Fleming &amp; Lau 2014</td><td>различение «знаю / не знаю» и калибровка — разные меры</td><td>P2, G4; калибровку меряем, а не правим правилом</td></tr>
+<tr><td>Liu et al. 2026</td><td>обзор метапознания языковых моделей</td><td>виды и цикл; обучение между циклами — строка L</td></tr>
+<tr><td>Huang et al. 2024; Kamoi et al. 2024; Tyen et al. 2024</td><td>просьба «проверь себя» без внешнего сигнала даёт мало; узкое место — найти свою ошибку</td><td>рамка «навык системы»; F1 и R1 выносят проверку наружу</td></tr>
+<tr><td>Sharma et al. 2024</td><td>формы угодничества языковых моделей</td><td>сбой «угодничество», навык P3</td></tr>
+<tr><td>Hadwin, Järvelä &amp; Miller 2018; Clark &amp; Chalmers 1998</td><td>ко-регуляция в паре; познающая система может включать внешние звенья</td><td>метапознание пары; навыки 🤝</td></tr></table></div>
+<p style="margin:8px 0 0"><b>Главное для нас:</b> метапознание — это всегда пара «заметить → сделать»; модели плохо исправляют себя без внешнего сигнала, поэтому навыки выносят проверку наружу; метапознание пары «человек + ассистент» — законный объект, а не натяжка. Это краткий обзор под карту, а не систематический: работы отобраны, а не найдены по протоколу.</p></div>
+<nav class="toc" aria-label="Разделы страницы" id="toc"></nav>
+<div id="list"></div>
+<div class="foot">Собрано из данных сайта · 30.11.2026 · «аннотация» — прочитана аннотация, не полный текст</div>
+</div>
+<script src="scripts/data.js?v=20261201"></script><script src="scripts/claims_failures.js?v=20261201"></script><script src="scripts/icons.js?v=20261201"></script><script src="scripts/idioms.js?v=20261201"></script><script src="scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG, L = document.getElementById("list");
+const seen = new Set(), rows = Object.entries(M.sources).filter(([k, s]) => { const id = s.url || k; if (seen.has(id)) return false; seen.add(id); return true; });
+const use = k => M.claims.filter(c => c.src === k || (M.sources[c.src].url && M.sources[c.src].url === M.sources[k].url));
+const GR = [["pair", "🤝 Человек и ИИ вместе"], ["llm", "💬 Языковые модели"], ["agent", "🤖 Агенты"], ["human", "🧠 Метапознание человека"]];
+document.getElementById("toc").innerHTML = GR.map(([g, t]) => `<a href="#g-${g}">${t.split(" ").slice(1).join(" ")}</a>`).join("");
+GR.forEach(([g, t]) => { const rs = rows.filter(([k, s]) => s.rel === g).sort((a, b) => (b[1].year || 0) - (a[1].year || 0));
+  L.insertAdjacentHTML("beforeend", `<h2 id="g-${g}">${t} <span class="small muted">${rs.length}</span></h2>`);
+  rs.forEach(([k, s]) => { const cl = use(k), fails = [...new Set(cl.map(c => c.fail || "sycophancy"))], skills = [...new Set(cl.map(c => c.skill))];
+    const st = cl.length ? (cl.some(c => c.read === "full") ? "прочитан текст" : cl.some(c => c.from === "sn") ? "со слов" : "прочитана аннотация") : "опора карты навыков · на сайте не сверена";
+    L.insertAdjacentHTML("beforeend", `<div class="src"><div>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}<br><span class="small muted">${st}${cl.length ? ` · находок: ${cl.length}` : ""}</span></div>
+      <div class="use small">${fails.map(f => M.bySlug[f] ? M.failLink(f, 16) : "").join(" ")} ${skills.map(M.skLink).join(" ")}</div></div>`); }); });
+</script></body></html>

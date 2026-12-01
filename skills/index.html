@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Все навыки — metacog</title>
+<meta name="description" content="Список двадцати навыков метапознания ИИ-ассистента по фазам работы и сбоев, которые они ловят.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.sk{display:grid;grid-template-columns:44px 1fr minmax(0,260px);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start;font-size:14.5px}
+@media(max-width:640px){.sk{grid-template-columns:40px 1fr}.sk .fl{grid-column:2}}
+.fl a,.fl span{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;text-decoration:none;color:var(--ink2)}
+.en{font-size:12.5px;color:var(--muted)}</style></head>
+<body data-tabs="skills"><div class="wrap">
+<div class="top"></div>
+<h1>Все навыки</h1>
+<p class="lead">Двадцать вопросов, которые ИИ-ассистент задаёт себе, — по фазам работы. Справа — сбои, от которых навык защищает.</p>
+<p class="small"><b>Значки:</b> ★ — в нашем замере конфигурация metacog-core v4.7 справлялась с этим навыком чаще, чем чистый Claude Code (замеров мало, разница не доказана) · 🤝 — навык про человека, а не только про себя · справа — сбои, которые навык ловит (<a href="../failures/index.html">все сбои</a>); <i>курсив</i> — наше рабочее имя сбоя, не термин литературы</p>
+<nav class="toc" aria-label="Разделы страницы"><a href="#F">F · перед ходом</a><a href="#P">P · во время</a><a href="#R">R · после</a><a href="#G">G · между циклами</a></nav>
+<div id="skills"></div>
+<h2 id="trace">Откуда данные</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Что</th><th>Откуда</th><th>Метка</th></tr>
+<tr><td>20 навыков</td><td>карта навыков v02: вопросы собраны за полгода работы с личным ассистентом и проверены консилиумом рецензентов-моделей (октябрь 2026)</td><td>[вывод] наша сборка</td></tr>
+<tr><td>Фазы F, P, R, G</td><td>F, P, R — фазы саморегуляции Zimmerman 2000 (подготовка, исполнение, самооценка); G — рост между циклами, наша добавка</td><td>[факт] по библиографии карты · G — [вывод]</td></tr>
+<tr><td>Правило для ассистента</td><td>текст правила — из ядра ассистента Ю Ци; «проверено замером» — только у навыков с ловушками в бенче v02.2</td><td>[факт] по бенчу</td></tr>
+</table></div>
+<p class="small muted">Все работы и что из них прочитано — на странице <a href="../sources.html">«Источники»</a>; краткий обзор — <a href="../index.html#basis">на главной</a></p>
+<p class="small muted" id="why-map">См. также: <a href="../about.html#questions">Почему вопросы</a>, <a href="../about.html#groups">Четыре группы</a>, <a href="../about.html#frame">Рамка исследования</a>, <a href="../about.html#glossary">Словарь</a></p>
+<div class="foot">Данные: карта навыков v02</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG, S = document.getElementById("skills");
+["F", "P", "R", "G"].forEach(g => {
+  S.insertAdjacentHTML("beforeend", `<h2 id="${g}" style="color:${M.gcol(g)}">${g} · ${M.groups[g].ru}</h2>`);
+  M.skills.filter(s => s.group === g).forEach(s => { const href = M.skillHref(s.code), fs = M.failures.filter(f => f.skills.includes(s.code));
+    S.insertAdjacentHTML("beforeend", `<div class="sk"><span style="justify-self:start">${M.skLink(s.code)}</span>
+      <div>${href ? `<a href="${href}"><b>${s.ru}</b></a>` : `<b>${s.ru}</b>`}${s.star ? " ★" : ""}${s.pair === 2 ? " 🤝" : ""}<div class="en alt-en">${s.en}</div></div>
+      <div class="fl">${fs.map(f => M.failLink(f.slug, 16)).join("")}</div></div>`); }); });
+</script></body></html>

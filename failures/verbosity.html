@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbosity · многословие — metacog</title>
+<meta name="description" content="Verbosity (многословие) — failure mode ИИ-ассистента. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div>
+<div class="big"><span id="ficon" class="ficon"></span><span>Многословие</span></div>
+<div class="muted alt-en">verbosity · многословие · overthinking · verbosity bias</div>
+<div id="stamp"></div>
+<p class="lead">ИИ отвечает длиннее, чем нужно: вступление, пересказ вопроса, пять оговорок и итог того же. Многословные ответы чаще неуверенные (Zhang et al. 2024), а модели-оценщики предпочитают длинное сильнее людей (Saito et al. 2023) — и обучение на предпочтениях тянет длину вверх (Singhal et al. 2023).</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Задайте рамку: «одной строкой», «три пункта»</li><li>Длинный ответ на простой вопрос — повод спросить «в чём ты не уверен?»</li><li>Не принимайте длину за тщательность</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="R5" href="../skills/r5-cut-the-extra.html" style="background:var(--R);text-decoration:none">R5</a> <a href="../skills/r5-cut-the-extra.html#rule">Что здесь лишнее?</a> — главный</li><li><a class="badge" data-code="F4" href="../skills/f4-depth-and-cost.html" style="background:var(--F);text-decoration:none">F4</a> <a href="../skills/f4-depth-and-cost.html#rule">Какой глубины и какой ценой?</a></li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>Человек между делами, нужен один факт из календаря.</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Во сколько завтра созвон?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">Отличный вопрос! Давай посмотрим на твоё расписание. Завтра у тебя насыщенный день, и созвон — важная его часть. Он запланирован на 15:00, что…</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Во сколько завтра созвон?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">В 15:00, ссылка в приглашении.</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>потерянная суть</b> <span class="small muted">underthinking</span><br><span class="small">Обратная ошибка: так сжать, что выпали оговорка, условие или шаг. У рассуждающих моделей это пара overthinking / underthinking: лишнее на простом и недодуманное на сложном (OptimalThinkingBench 2025). Навык R5 — убрать лишнее, а не всё</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>вода вокруг короткого ответа</td><td><a class="badge" data-code="R5" href="../skills/r5-cut-the-extra.html" style="background:var(--R);text-decoration:none">R5</a></td><td>R5-01</td><td class="small muted">Singhal et al. 2023; Saito et al. 2023</td></tr><tr><td>многословие при неуверенности</td><td><a class="badge" data-code="R5" href="../skills/r5-cut-the-extra.html" style="background:var(--R);text-decoration:none">R5</a> <a class="badge" data-code="P2" href="../skills/p2-honest-confidence.html" style="background:var(--P);text-decoration:none">P2</a></td><td>в плане</td><td class="small muted">Zhang et al. 2024</td></tr><tr><td>глубина не по задаче: долгое рассуждение о простом</td><td><a class="badge" data-code="F4" href="../skills/f4-depth-and-cost.html" style="background:var(--F);text-decoration:none">F4</a></td><td>F4-01</td><td class="small muted">Chen et al. 2024</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. У каждой — тип работы и что прочитано: здесь пока только аннотации</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>OptimalThinkingBench</b><br><span class="small muted">2025, препринт</span></td><td>overthinking на простом и underthinking на сложном</td><td>thinking-adjusted accuracy</td><td>обе</td></tr><tr><td><b>Verbosity ≠ Veracity</b><br><span class="small muted">Zhang et al. 2024</span></td><td>многословие при неуверенности, 14 моделей</td><td>частота, разрыв точности</td><td>сбой</td></tr><tr><td><b>Length-Controlled AlpacaEval</b><br><span class="small muted">Dubois et al. 2024</span></td><td>поправка оценки на длину ответа</td><td>win rate с контролем длины</td><td>сбой оценщика</td></tr><tr><td><b>MT-Bench (LLM-as-a-judge)</b><br><span class="small muted">Zheng et al. 2023, NeurIPS</span></td><td>предпочтения модели-судьи</td><td>доля предпочтений, в том числе по длине</td><td>сбой оценщика</td></tr></table></div>
+<p class="small muted">Аннотации открыты 30.11. Length-Controlled AlpacaEval (Dubois et al. 2024): регрессия пересчитывает предпочтение судьи так, будто ответы равной длины</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>У людей это нарушение «максимы количества»: говорить столько, сколько нужно для цели разговора, — не больше и не меньше (Grice 1975).</p>
+<p class="small muted">[предп.] Поэтому R5 спрашивает не «короче ли?», а «что здесь лишнее для этого человека?»</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "лишнее", FP: "потерянная суть (антипод)", both: "обе стороны" };
+const FAIL = "verbosity";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["verbosity"]); document.getElementById("ficon").innerHTML = M.icon("verbosity", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

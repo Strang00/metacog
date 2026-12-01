@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Колесо навыков — metacog</title><link rel="stylesheet" href="../style.css?v=20261201"></head>
+<body data-tabs="skills"><div class="wrap">
+<div class="top"><span class="brand">metacog</span><span class="ver" id="ver"></span><nav><a href="../index.html">← все прототипы</a></nav></div>
+<h1>Колесо навыков метапознания</h1>
+<p class="note mob-only">На телефоне схема мелкая — то же самое удобнее <a href="index.html">списком навыков</a></p>
+<p class="lead">Двадцать вопросов, которые ассистент задаёт себе по ходу работы, и как они связаны между собой.</p>
+<div class="card">
+  <svg class="viz" id="w" viewBox="0 140 960 680" role="img" aria-label="Колесо навыков метапознания"></svg>
+  <div class="legbox"><div class="legend" id="types"></div>
+  <div class="legend" id="layers"></div></div>
+</div>
+
+<div class="card howread"><h3>Как читать</h3><dl class="kv">
+<dt>Круг</dt><dd>по часовой стрелке, как сама работа: <span class="badge" style="background:var(--F)">F</span> перед ходом · <span class="badge" style="background:var(--P)">P</span> во время · <span class="badge" style="background:var(--R)">R</span> после · <span class="badge" style="background:var(--G)">G</span> между циклами</dd>
+<dt><span class="sw" style="border-top:2.8px solid #C9A000"></span> Приоритет</dt><dd>навыки тянут в разные стороны; стрелка — от главного к уступающему. F3 → P6: человек устал — закончить ответ, а не возвращать к главной ветке</dd>
+<dt><span class="sw" style="border-top:2.8px solid #2F6F8F"></span> Порядок</dt><dd>один навык даёт сигнал, другой продолжает. R1 → R3: проверка нашла неудачу — разбор</dd>
+<dt><span class="sw" style="border-top:2.8px dashed #7E57C2"></span> Условие</dt><dd>без первого второй не работает; по умолчанию выключено. F1 → P2: без прочитанного источника честной уверенности нет</dd>
+<dt>Откуда связь</dt><dd>«решение рецензентов» — пять моделей-рецензентов на консилиуме 28.10.2026: договорённость, а не замер; «наш вывод» — связь по смыслу, не проверена. Измеренных в исследованиях связей пока нет</dd>
+<dt>★ · 🤝</dt><dd>★ — наши правила помогли в замере; 🤝 — навык про человека</dd>
+<dt class="hov">Наведите</dt><dd class="hov">вопрос навыка и его связи; клик — страница; лишние линии выключаются в легенде</dd>
+</dl></div>
+<h2 id="trace">Откуда данные</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Что</th><th>Откуда</th><th>Метка</th></tr>
+<tr><td>20 навыков</td><td>карта навыков v02: вопросы собраны за полгода работы с личным ассистентом и проверены консилиумом рецензентов-моделей (октябрь 2026)</td><td>[вывод] наша сборка</td></tr>
+<tr><td>Фазы F, P, R, G</td><td>F, P, R — фазы саморегуляции Zimmerman 2000 (подготовка, исполнение, самооценка); G — рост между циклами, наша добавка</td><td>[факт] по библиографии карты · G — [вывод]</td></tr>
+<tr><td>Связи между навыками</td><td>приоритет, порядок, условие — из разбора карты (карта навыков v02); у каждой связи — откуда она: карта или наш вывод</td><td>[вывод]</td></tr>
+<tr><td>Оценка замером</td><td>бенч v02.2, 28.10.2026: 28 ловушек × 2 попытки, Claude Opus 5.5 в Claude Code, metacog-core против чистого</td><td>[факт] наш замер · пилот, а не бенчмарк</td></tr>
+</table></div>
+<p class="small muted">Все работы и что из них прочитано — на странице <a href="../sources.html">«Источники»</a>; краткий обзор — <a href="../index.html#basis">на главной</a></p>
+<p class="small muted" id="why-map">См. также: <a href="../about.html#questions">Почему вопросы</a>, <a href="../about.html#groups">Четыре группы</a>, <a href="../about.html#frame">Рамка исследования</a>, <a href="../about.html#glossary">Словарь</a></p>
+<div class="foot">Данные: карта навыков v02; бенч v02.2 · 28.10.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG, svg = document.getElementById("w"), C = 480, R = 290;
+document.getElementById("ver").textContent = M.version;
+const ang = M.ringAngles(1), pos = c => [C + R * Math.cos(ang[c]), C + R * Math.sin(ang[c])];
+const on = { type: {}, layer: {} };
+const EDGES = M.edges.filter(e => e.type !== "shared"); // общая опора — не связь навыков, живёт в исследованиях
+Object.keys(M.edgeTypes).filter(k => k !== "shared").forEach(k => on.type[k] = k !== "prereq"); Object.keys(M.layers).forEach(k => on.layer[k] = true);
+
+// фон: тонкие кольца
+[R + 120, 150].forEach(r => M.el("circle", { cx: C, cy: C, r, fill: "none", stroke: "var(--line)", "stroke-width": .6, "stroke-dasharray": "2 6" }, svg));
+M.drawGroups(svg, C, R, ang, R - 92);
+// стрелка
+const defs = M.el("defs", {}, svg);
+Object.entries(M.edgeTypes).forEach(([k, t]) => {
+  const m = M.el("marker", { id: "ar-" + k, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 13, markerHeight: 13, markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  M.el("path", { d: "M0,0 L10,5 L0,10 z", fill: t.color }, m);
+});
+// связи
+const gE = M.el("g", {}, svg), edgeEls = [];
+EDGES.forEach((e, i) => {
+  const [x1, y1] = pos(e.a), [x2, y2] = pos(e.b), t = M.edgeTypes[e.type];
+  const bend = e.type === "shared" ? .55 : .25; // shared — шире дуга, чтобы не слиться с другими типами между той же парой
+  const cx = C + (((x1 + x2) / 2) - C) * bend, cy = C + (((y1 + y2) / 2) - C) * bend;
+  // концы отодвигаем от центра узла, чтобы стрелку не закрывал кружок
+  const sh = (x, y, k) => { const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy) || 1; return [x + dx / L * k, y + dy / L * k]; };
+  const [sx, sy] = sh(x1, y1, 14), [ex, ey] = sh(x2, y2, 21);
+  const d = `M${sx},${sy} Q${cx},${cy} ${ex},${ey}`;
+  const hit = M.el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14, style: "cursor:pointer" }, gE);
+  const p = M.el("path", { d, fill: "none", stroke: t.color, "stroke-width": 2.8, "stroke-dasharray": t.dash, opacity: 1,
+    "marker-end": (e.type === "shared" || e.type === "division") ? "" : `url(#ar-${e.type})` }, gE);
+  const L = M.layers[e.layer];
+  const html = `<b>${M.byCode[e.a].code} → ${M.byCode[e.b].code}</b> · ${t.ru}<br>${e.ru}<br><span class="muted">откуда связь: ${L.ru} — ${L.note}${e.src ? " · " + M.sources[e.src].cite : ""}</span>`;
+  [hit, p].forEach(el => {
+    el.addEventListener("mousemove", ev => { M.tip(html, ev); focusEdge(i); });
+    el.addEventListener("mouseleave", () => { M.hideTip(); clearFocus(); });
+    el.addEventListener("click", () => M.go(M.skillHref(e.a, "edge-" + e.a + "-" + e.b) || M.skillHref(e.b, "edge-" + e.a + "-" + e.b)));
+  });
+  edgeEls.push({ e, p, hit });
+});
+// узлы
+const gN = M.el("g", {}, svg), nodeEls = {};
+M.skills.forEach(s => {
+  const [x, y] = pos(s.code), a = ang[s.code], g = M.el("g", { style: "cursor:pointer", tabindex: 0, role: "link", "aria-label": s.code + " " + s.ru }, gN);
+  M.el("circle", { cx: x, cy: y, r: 16, fill: "var(--glow)" }, g);
+  M.el("circle", { cx: x, cy: y, r: 8.5, fill: "var(--node)", stroke: s.star ? M.css("--star") : "none", "stroke-width": 2 }, g);
+  // подпись: бейдж + короткое имя
+  const right = Math.cos(a) >= -0.01, lx = C + (R + 22) * Math.cos(a), ly = C + (R + 22) * Math.sin(a);
+  const bw = 26, bx = right ? lx : lx - bw;
+  M.el("rect", { x: bx, y: ly - 9, width: bw, height: 18, rx: 5, fill: M.gcol(s.group) }, g);
+  const bt = M.el("text", { x: bx + bw / 2, y: ly + 4.5, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#fff", "font-family": "JetBrains Mono,monospace" }, g); bt.textContent = s.code;
+  const tt = M.el("text", { x: right ? bx + bw + 6 : bx - 6, y: ly + 4.5, "text-anchor": right ? "start" : "end", "font-size": 16, fill: "var(--ink)" }, g);
+  tt.textContent = M.short(s) + (s.star ? " ★" : "") + (s.pair === 2 ? " 🤝" : "");
+  const html = `${M.badge(s)} <b>${M.lang === "en" ? s.en : s.ru}</b><span class="alt-en"><br><span class="muted">${s.en}</span></span><br>${M.groups[s.group].ru} · ${M.benchText(s)}<br>исследования: ${s.anchors.map(k => M.sources[k].cite + " " + M.REL[M.sources[k].rel].split(" ")[0]).join(", ")}`;
+  g.addEventListener("mousemove", ev => { M.tip(html, ev); focusNode(s.code); });
+  g.addEventListener("mouseleave", () => { M.hideTip(); clearFocus(); });
+  g.addEventListener("click", ev => M.go(M.skillHref(s.code), ev, html));
+  g.addEventListener("keydown", ev => { if (ev.key === "Enter") M.go(M.skillHref(s.code)); });
+  nodeEls[s.code] = g;
+});
+svg.appendChild(gE); // стрелки поверх подсветки узлов
+function visible(e) { return on.type[e.type] && on.layer[e.layer]; }
+function focusNode(c) {
+  const nb = new Set([c]);
+  edgeEls.forEach(({ e, p }) => { const hit = visible(e) && (e.a === c || e.b === c); if (hit) { nb.add(e.a); nb.add(e.b); } p.classList.toggle("dim", !hit); });
+  Object.entries(nodeEls).forEach(([k, g]) => g.classList.toggle("dim", !nb.has(k)));
+}
+function focusEdge(i) {
+  edgeEls.forEach((x, j) => x.p.classList.toggle("dim", j !== i));
+  const { e } = edgeEls[i]; Object.entries(nodeEls).forEach(([k, g]) => g.classList.toggle("dim", k !== e.a && k !== e.b));
+}
+function clearFocus() { edgeEls.forEach(x => x.p.classList.remove("dim")); Object.values(nodeEls).forEach(g => g.classList.remove("dim")); }
+function apply() { edgeEls.forEach(({ e, p, hit }) => { const v = visible(e); p.style.display = v ? "" : "none"; hit.style.display = v ? "" : "none"; }); }
+// легенда-переключатели
+const MEAN = { priority: "<b>Приоритет</b> — навыки тянут в разные стороны; стрелка от главного к тому, кто уступает.<br>Пример: F3 → P6 — человек устал: закончить ответ, а не возвращать к главной ветке", chain: "<b>Порядок</b> — один навык даёт сигнал или работу, другой продолжает; стрелка по ходу работы.<br>Пример: R1 → R3 — проверка нашла неудачу, дальше разбор почему", prereq: "<b>Условие</b> — первый навык нужен, чтобы второй вообще работал.<br>Пример: F1 → P2 — пока источник не прочитан, честной уверенности быть не может" };
+const LMEAN = { consilium: "<b>Решение рецензентов</b> — пять моделей-рецензентов на консилиуме 28.10.2026 договорились о связи. Это договорённость, а не замер", ours: "<b>Наш вывод</b> — так мы понимаем связь по смыслу навыков. Не проверено" };
+const ty = document.getElementById("types"); ty.innerHTML = "<b>Связи:</b>";
+Object.entries(M.edgeTypes).filter(([k]) => k !== "shared").forEach(([k, t]) => {
+  const n = EDGES.filter(e => e.type === k).length;
+  const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" ${on.type[k] ? "checked" : ""}> <span class="sw" style="border-color:${t.color};border-top-style:${t.dash ? "dashed" : "solid"}"></span>${t.ru} (${n})`;
+  l.querySelector("input").onchange = ev => { on.type[k] = ev.target.checked; apply(); }; ty.appendChild(l);
+});
+const ly = document.getElementById("layers"); ly.innerHTML = "<b>Откуда:</b>";
+Object.entries(M.layers).filter(([k]) => k !== "research").forEach(([k, t]) => {
+  const n = EDGES.filter(e => e.layer === k).length;
+  const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" checked> ${t.ru} (${n})`;
+  l.querySelector("input").onchange = ev => { on.layer[k] = ev.target.checked; apply(); }; ly.appendChild(l);
+});
+const tipOn = (el, html) => { el.style.cursor = "help"; el.addEventListener("mousemove", ev => M.tip(html, ev)); el.addEventListener("mouseleave", M.hideTip); el.addEventListener("touchstart", ev => M.tip(html, ev.touches[0]), { passive: true }); };
+[...ty.querySelectorAll("label")].forEach((l, n) => tipOn(l, MEAN[Object.keys(M.edgeTypes).filter(k => k !== "shared")[n]] || ""));
+[...ly.querySelectorAll("label")].forEach((l, n) => tipOn(l, LMEAN[Object.keys(M.layers).filter(k => k !== "research")[n]] || ""));
+apply();
+// viewBox — по содержимому, без пустых полей
+{ const fitW = () => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; svg.querySelectorAll("text, path").forEach(e => { if (e.closest("defs, marker")) return; const b = e.getBBox(); if (!b.width && !b.height) return; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); const bb = { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }; svg.setAttribute("viewBox", `${Math.floor(bb.x) - 6} ${Math.floor(bb.y) - 6} ${Math.ceil(bb.width) + 12} ${Math.ceil(bb.height) + 12}`); }; requestAnimationFrame(fitW); addEventListener("load", fitW); }
+</script></body></html>

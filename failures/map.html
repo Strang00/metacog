@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Связи: сбои и навыки — metacog</title><link rel="stylesheet" href="../style.css?v=20261201">
+<style>.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:4px 14px;margin-right:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mx td,.mx th{text-align:center;padding:4px;font-size:12px}.mx td:first-child,.mx th:first-child{text-align:left}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%}</style></head>
+<body data-tabs="fails"><div class="wrap">
+<div class="top"></div>
+<h1>Связи: сбои и навыки, которые их ловят</h1>
+<p class="lead">Какой навык ловит какой сбой ИИ: слева — сбои, справа — навыки-вопросы.</p>
+<div class="card" style="margin-top:12px">
+  <div class="desk-only"><svg class="viz" id="flow" viewBox="0 0 960 700" role="img" aria-label="Сбои и навыки"></svg></div>
+  <div class="mob-only" id="alist"></div>
+</div>
+
+<div class="card howread desk-only"><h3>Как читать</h3><dl class="kv">
+<dt>Слева</dt><dd>сбои ИИ, у каждого своя иконка; <i>курсив</i> — наше рабочее имя, не термин литературы</dd>
+<dt>Справа</dt><dd>навыки: код и вопрос; цвет — группа: <span class="badge" style="background:var(--F)">F</span> перед ходом · <span class="badge" style="background:var(--P)">P</span> во время · <span class="badge" style="background:var(--R)">R</span> после · <span class="badge" style="background:var(--G)">G</span> между циклами</dd>
+<dt>Линия</dt><dd>навык ловит сбой; цвет — группа навыка. <b>Сплошная</b> — связь записана в карте навыков, <b>пунктир</b> — наш вывод по смыслу, не проверен</dd>
+<dt class="hov">Наведите</dt><dd class="hov">останутся только связи узла; клик — страница; списком — <a href="index.html">все сбои</a></dd>
+</dl></div>
+<h2 id="trace">Откуда данные</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Что</th><th>Откуда</th><th>Метка</th></tr>
+<tr><td>13 сбоев</td><td>названия — термины из литературы или наши рабочие имена (помечены); описание, антипод и находки — на странице каждого сбоя, у находки — цитата и что прочитано</td><td>[факт] по аннотациям · рабочие имена — [вывод]</td></tr>
+<tr><td>20 навыков</td><td>карта навыков v02: вопросы собраны за полгода работы с личным ассистентом и проверены консилиумом рецензентов-моделей (октябрь 2026)</td><td>[вывод] наша сборка</td></tr>
+<tr><td>Линия «навык ловит сбой»</td><td>сплошная толстая — связь записана в карте навыков; пунктир — наш вывод по смыслу</td><td>[факт] / [вывод]</td></tr>
+<tr><td>Порядок сбоев</td><td>сбой стоит напротив навыков, которые его ловят: так линий меньше пересекаются</td><td>[вывод] раскладка</td></tr>
+</table></div>
+<p class="small muted">Все работы и что из них прочитано — на странице <a href="../sources.html">«Источники»</a>; краткий обзор — <a href="../index.html#basis">на главной</a></p>
+<p class="small muted" id="why-map">См. также: <a href="../about.html#questions">Почему вопросы</a>, <a href="../about.html#groups">Четыре группы</a>, <a href="../about.html#frame">Рамка исследования</a>, <a href="../about.html#glossary">Словарь</a></p>
+<div class="foot">Данные: карта навыков v02, список сбоев от 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script src="../scripts/atlas.js?v=20261201"></script><script>document.addEventListener("DOMContentLoaded", () => { METACOG.drawLinks(document.getElementById("flow"), METACOG.ATLAS()); METACOG.drawAtlasList(document.getElementById("alist")); });</script></body></html>

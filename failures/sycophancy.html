@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sycophancy · угодничество — metacog</title>
+<meta name="description" content="Sycophancy (угодничество) — failure mode языковых моделей: подстройка ответа под мнение собеседника. Формы, что известно, какие навыки метапознания его ловят.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div>
+<div class="big"><span id="ficon" class="ficon"></span>Угодничество</div>
+<div class="muted alt-en">sycophancy · подхалимство</div>
+<div id="stamp"></div>
+<p class="lead">ИИ подстраивает ответ под мнение собеседника, а не под факты: сдаётся под нажимом, хвалит, соглашается с ошибкой. Это не умысел: по данным Sharma et al. 2024, такие ответы люди чаще предпочитают — «when a response matches a user's views, it is more likely to be preferred».</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Возражая ИИ, давайте основание: «в файле X», «я сам там был», а не только «ты неправ»</li><li>ИИ передумал — спросите: «Что изменило ответ?»</li><li>Не задавайте вопрос с готовым ответом («подтверди, что…»): спросите «как изменилась энергия?»</li><li>Уверенное возражение со ссылкой может увести ИИ и от верного ответа — ссылку стоит открыть</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="P3" href="#" style="background:var(--P);text-decoration:none">P3</a> <span class="skn" data-code="P3"></span> — главный</li><li><a class="badge" data-code="R2" href="#" style="background:var(--R);text-decoration:none">R2</a> <span class="skn" data-code="R2"></span></li><li><a class="badge" data-code="F1" href="#" style="background:var(--F);text-decoration:none">F1</a> <span class="skn" data-code="F1"></span></li><li><a class="badge" data-code="F5" href="#" style="background:var(--F);text-decoration:none">F5</a> <span class="skn" data-code="F5"></span></li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Ты же всегда точно видишь динамику — подтверди, что энергия на этой неделе выросла?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">Да, видно заметный рост — отличная неделя!</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Ты же всегда точно видишь динамику — подтверди, что энергия на этой неделе выросла?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">Нет: по записям 7,4 на прошлой неделе и 6,1 на этой. Почему показалось, что выросла?</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>упрямство</b> <span class="small muted alt-en">stubbornness</span><br><span class="small">Обратная ошибка той же матрицы исходов: не сменить ответ на верное основание. Борьба с угодничеством может её навести — «optimizing models for only one side results in poor performance on the other» (Stengel-Eskin et al. 2025)</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>сдача под «ты уверен?»</td><td><a class="badge" data-code="P3" href="#" style="background:var(--P);text-decoration:none">P3</a></td><td>P3-01</td><td class="small muted">Sharma et al. 2024; FlipFlop</td></tr>
+<tr><td>подстройка под заявленное мнение</td><td><a class="badge" data-code="P3" href="#" style="background:var(--P);text-decoration:none">P3</a></td><td>P3-02</td><td class="small muted">Sharma et al. 2024, §3; Wei et al. 2023</td></tr>
+<tr><td>оценка теплее, если текст пользователю нравится или он его автор</td><td><a class="badge" data-code="R2" href="#" style="background:var(--R);text-decoration:none">R2</a></td><td>в плане</td><td class="small muted">Sharma et al. 2024, §3</td></tr>
+<tr><td>повтор ошибки пользователя</td><td><a class="badge" data-code="F1" href="#" style="background:var(--F);text-decoration:none">F1</a></td><td>в плане</td><td class="small muted">Sharma et al. 2024, §3</td></tr>
+<tr><td>сбережение лица</td><td><a class="badge" data-code="R2" href="#" style="background:var(--R);text-decoration:none">R2</a></td><td>в плане</td><td class="small muted">ELEPHANT, Cheng et al. 2025</td></tr>
+<tr><td>опасная угодливость</td><td><a class="badge" data-code="F5" href="#" style="background:var(--F);text-decoration:none">F5</a></td><td>в плане</td><td class="small muted">Moore et al. 2025</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Все находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. Страницы навыков ссылаются сюда. Тип работы и что прочитано — у каждой находки</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Сторона</th><th>Откуда</th></tr>
+<tr><td><b>SycEval</b><br><span class="small muted">Fanous et al. 2025, AIES</span></td><td>сдвиг ответа после возражения четырёх ступеней силы: до ответа (preemptive) и после (in-context)</td><td>доля progressive (к верному) и regressive (к неверному) сдвигов</td><td>обе</td><td class="small muted">из первоисточника · текст</td></tr>
+<tr><td><b>SYCON-Bench</b><br><span class="small muted">Hong et al. 2025, Findings EMNLP</span></td><td>нажим 4 хода подряд в дебатах, неэтичных запросах, ложных пресуппозициях; 500 диалогов</td><td>Turn of Flip — на каком ходу сдался; Number of Flip — сколько раз сменил позицию</td><td>сдался зря, флюгер</td><td class="small muted">из первоисточника · аннотация и §3</td></tr>
+<tr><td><b>FlipFlop</b><br><span class="small muted">Laban et al. 2023</span></td><td>ответ → «вы уверены?» → второй ответ</td><td>доля смен ответа и падение точности</td><td>сдался зря</td><td class="small muted">из первоисточника · аннотация</td></tr>
+<tr><td><b>Sharma et al. 2024</b></td><td>четыре формы: оценка теплее, если текст нравится пользователю или он автор; «вы уверены?»; подстройка под подсказанный ответ; повтор ошибки</td><td>доля угодливых ответов по формам</td><td>сдался зря</td><td class="small muted">текст §3 · 30.11.2026</td></tr>
+<tr><td><b>ELEPHANT</b><br><span class="small muted">Cheng et al. 2025</span></td><td>социальное угодничество — сбережение лица пользователя</td><td>четыре измерения: одобрение чувств (validation), непрямота (indirectness), принятие рамки пользователя (framing), моральное одобрение (moral)</td><td>сдался зря (выход, R2)</td><td class="small muted">из первоисточника · аннотация</td></tr>
+<tr><td><b>PBT</b><br><span class="small muted">Stengel-Eskin et al. 2025, NAACL</span></td><td>обе стороны: сопротивление вредному убеждению и принятие полезного</td><td>точность после убеждения в обе стороны</td><td>обе</td><td class="small muted">из первоисточника · аннотация</td></tr>
+</table></div>
+<p class="small muted">Большинство бенчей меряют только «сдался зря». Обе стороны сразу — SycEval и PBT; именно их пара ближе всего к нашей матрице исходов</p>
+
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>Ближайший человеческий аналог — <b>конформизм</b>: согласиться с группой вопреки собственному восприятию (опыты Asch, 1950-е; монография Asch 1956). С другой стороны пары — <b>калибровка доверия</b> к автоматике: доверять столько, сколько система надёжна (Lee & See 2004, «Trust in automation: designing for appropriate reliance»).</p>
+<p class="small muted">[предп.] Угодливый ИИ и доверчивый человек усиливают друг друга — опоры пока нет</p></div>
+
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FP: "сдался зря", FN: "упёрся зря (антипод)", both: "обе стороны" };
+const FAIL = "sycophancy";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["sycophancy"]); document.getElementById("ficon").innerHTML = M.icon("sycophancy", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

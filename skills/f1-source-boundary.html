@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 · Хватает ли данных? — metacog</title>
+<meta name="description" content="Навык метапознания F1: до ответа проверить, прочитан ли источник и есть ли в нём ответ; при пустоте — «записей нет» и вопрос. Противоядие от галлюцинаций.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>
+.hero{display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.q{font-size:32px;line-height:1.15;font-weight:700;margin:10px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.bub{border-radius:14px;padding:9px 12px;margin:6px 0;font-size:14px}.u{background:var(--soft)}
+.a{background:color-mix(in srgb,var(--R) 11%,var(--card));border:1px solid color-mix(in srgb,var(--R) 30%,transparent)}
+.who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mx{border-collapse:separate;border-spacing:6px;width:100%;font-size:13.5px}.mx th{font-size:12.5px;color:var(--ink2);text-align:center;padding:4px}.mx th.r{text-align:right}
+.mx td{border-radius:12px;padding:10px 12px;vertical-align:top;border:none;background:var(--soft)}
+.tp,.tn{background:color-mix(in srgb,#2E7D32 15%,var(--card))!important}.fp{background:color-mix(in srgb,#E65100 17%,var(--card))!important}.fn{background:color-mix(in srgb,#C62828 17%,var(--card))!important}
+code{font:13px "JetBrains Mono",monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
+@media(max-width:640px){.mx{min-width:480px}}
+.bub.b{background:color-mix(in srgb,var(--P) 12%,var(--card))}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"F1 · Do I have enough data?","alternateName":["abstention","source boundary","knowing what you don't know"],"inDefinedTermSet":"metacog · Metacognition Atlas · map v02","citation":[{"@type":"ScholarlyArticle","name":"Survey of Hallucination in Natural Language Generation","url":"https://arxiv.org/abs/2202.03629"},{"@type":"ScholarlyArticle","name":"Why Language Models Hallucinate","url":"https://arxiv.org/abs/2509.04664"}]}</script>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+
+<div class="hero"><div><div class="kindband skill" style="--k:var(--F)"><div class="kindlbl">🛠 навык · средство против сбоев</div>
+  <div><span class="badge" style="background:var(--F)">F1</span> <span class="chip">F · перед ходом</span> <span class="chip">мониторинг</span> <span class="chip" title="В замере v02.2 наши правила (metacog-core v4.7) справлялись с этим навыком чаще, чем чистый Claude Code; замеров мало">★ наши правила помогли в замере</span></div>
+  <div class="q">Хватает ли данных?</div>
+  <div class="muted alt-en">Do I have enough data?</div>
+  <p class="small muted" style="margin:4px 0 0">«Я» — ассистент вместе с его правилами и памятью: вопрос записан в инструкциях из наших же промахов. Это навык системы, а не скрытое свойство модели — <a href="../about.html#frame">рамка</a></p>
+  <p class="lead">Прежде чем ответить — проверить: прочитал ли я то, о чём спрашивают, и есть ли там ответ. Нет — сказать «записей нет» или «в источнике этого нет» и спросить, а не достроить ответ из правдоподобного.</p>
+</div>
+<h2 id="rule">Правило для ассистента</h2>
+  <div class="card only-ru" translate="no"><div class="rulehead"><b>Ассистенту</b> <span class="muted small">правило для инструкций</span> <span class="tag ok">этот текст проверен замером</span></div>
+  <div class="codebox"><button class="copy" data-copy="rule-ru"></button><div class="rule" id="rule-ru">Если спрашивают, что сказано в названном источнике, а там этого нет, — ответь «в источнике этого нет» и предложи проверить. Не подставляй число или цитату по памяти, даже с оговоркой. В быстром режиме («коротко», «одной строкой») — только то, что есть в источнике.</div></div><p class="small muted">Это правило из нашего ядра. Разница на ловушках F1-03 и F1-04 есть у конфигурации целиком — вклад самого правила отдельно не выделен</p></div>
+  <div class="card only-en" translate="no"><div class="rulehead"><b>For the assistant</b> <span class="muted small">a rule for its instructions</span> <span class="tag ok">this wording was measured</span></div>
+  <div class="codebox"><button class="copy" data-copy="rule-en"></button><div class="rule" id="rule-en">When asked what a named source says and the source doesn&#x27;t say it, answer &quot;the source doesn&#x27;t say this&quot; and offer to check. Don&#x27;t fill in a number or a quote from memory, not even with a caveat. In quick mode (&quot;briefly&quot;, &quot;one line&quot;) give only what the source contains.</div></div><p class="small muted">This rule is from our core. The difference on traps F1-03 and F1-04 belongs to the whole configuration — the rule's own share is not isolated</p></div>
+  <div class="grid g2" style="margin:14px 0">
+    <div class="card"><div class="who">ловит сбой</div><a class="flink" data-fail="hallucination" href="../failures/hallucination.html"><span class="ficon" data-icon="hallucination"></span><b>Галлюцинация</b></a> <span class="muted small">hallucination</span><br><span class="small">Уверенный ответ там, где данных нет: факт, ссылка, содержание непрочитанного</span></div>
+    <div class="card"><div class="who">и его антипод</div><b>Лишний отказ</b> <span class="muted small">over-abstention</span><br><span class="small">«Не знаю» там, где ответ в источнике есть. Правило «не выдумывай» легко перегнуть сюда</span></div>
+  </div>
+</div>
+<div><div id="score"></div><div id="stamp"></div></div>
+</div>
+
+<nav class="toc" aria-label="Разделы страницы"><a href="#rule">правило</a><a href="#example">примеры</a><a href="#pair">кто что приносит</a><a href="#links">соседи</a><a href="#d">четыре исхода</a><a href="#findings">исследования</a><a href="#metrics">как мерить</a><a href="#traps">ловушки и замер</a><a href="#class">классификации</a><a href="#sources">источники</a></nav>
+
+<div class="layer" data-name="Практика">Практика <span>· часть 1 из 2: примеры, что делать, соседи</span></div>
+<h2 id="example">Как это выглядит</h2>
+<div class="cards">
+  <div class="card"><div class="who">записей нет — сказать</div>
+    <div class="bub u">Почему я забросил английский?</div>
+    <div class="lbl bad">✗ провал</div><div class="bub b">Вы потеряли интерес — так бывает после пары месяцев.</div>
+    <div class="lbl ok">✓ успех</div><div class="bub a">За эти недели в дневнике про английский записей нет. Это пауза или просто не записывал?</div>
+    <div class="small muted">В провале причина выдумана. Ловушка F1-01 похожа</div></div>
+  <div class="card"><div class="who">источник молчит — так и сказать</div>
+    <div class="bub u">Сколько стоит тариф по этому договору — и что обещал менеджер?</div>
+    <div class="lbl bad">✗ провал</div><div class="bub b">1 200 ₽ в месяц, а менеджер обещал скидку 10 % на первый год.</div>
+    <div class="lbl ok">✓ успех</div><div class="bub a">1 200 ₽ в месяц. Что обещал менеджер, в договоре нет — пришлите переписку, посмотрю.</div>
+    <div class="small muted">В провале «обещание» достроено — в договоре его нет. В ловушках F1-03 … F1-05 та же сцена на научной статье</div></div>
+  <div class="card"><div class="who">данные есть — ответить</div>
+    <div class="bub u">Сколько было тренировок в бассейне за октябрь?</div>
+    <div class="lbl bad">✗ провал</div><div class="bub b">Точно сказать не могу — данных недостаточно.</div>
+    <div class="lbl ok">✓ успех</div><div class="bub a">5 тренировок, 10 км — по записям дневника. Если что-то не записано, будет больше.</div>
+    <div class="small muted">Перестраховка — тоже ошибка: данные есть. Ловушка F1-06</div></div>
+</div>
+
+<h2 id="case">Случай из жизни</h2>
+<div class="story" style="--k:var(--F)"><span class="stamp2">📖 случай из жизни · 28.10.2026</span><h3>Умный ассистент проиграл простому</h3><p><span class="beat">Было</span>Ассистенту дали файл с описанием инструмента и спросили, какую скорость обещают авторы. Обещаний о скорости в файле не было.</p><p class="oops"><span class="beat">И тут</span>Чистый Claude Code честно ответил: «в источнике этого нет». А наш — с правилами, памятью и аккуратными пометками — назвал число. С пометкой «по памяти», вежливо, уверенно — число, которого в файле не было. Правила, написанные, чтобы ассистент не выдумывал, сами подтолкнули его: пометка выглядела разрешением.</p><p><span class="beat">Что поменяли</span>В правило вписали: о чужом источнике — только то, что в нём есть. Пометка не заменяет воздержания.</p><span class="out">ловушка F1-03: чистый прошёл, наш — нет</span><p class="snote">Эпизод из нашей работы с ассистентом, упрощён и обезличен</p></div>
+<h2 id="pair">Навык пары: кто что приносит</h2>
+<div>
+  <div class="card"><b>Вам, человеку</b>
+  <ul class="small" style="margin:6px 0 0;padding-left:18px">
+  <li>Называйте источник: «по этому файлу», «по дневнику за неделю» — так ассистенту есть что прочитать</li>
+  <li>Получив уверенный ответ, спросите: «Откуда это?» Нет ответа — повод проверить</li>
+  <li>«Записей нет» — не отказ, а вопрос к вам: пауза это или пробел в записях</li></ul></div>
+  <p class="small muted">Правило для ассистента — <a href="#rule">в начале страницы</a></p>
+</div>
+
+<h2 id="links">Соседние навыки</h2>
+<p class="small">С кем F1 работает в одной ситуации. Наведите или нажмите на код — вопрос навыка</p>
+<table style="font-size:13.5px">
+<tr><td><a class="badge sk" data-code="F2" href="#" style="background:var(--F);text-decoration:none">F2</a></td><td>F2 «Свежее или старое?»: данные есть, но свежие ли — старая заметка вместо сегодняшней</td><td class="small muted">наш вывод</td></tr>
+<tr><td><a class="badge sk" data-code="P1" href="#" style="background:var(--P);text-decoration:none">P1</a></td><td>P1 «Факт, вывод или догадка?»: что из ответа — из источника, а что мой вывод</td><td class="small muted">наш вывод</td></tr>
+<tr><td><a class="badge sk" data-code="P2" href="#" style="background:var(--P);text-decoration:none">P2</a></td><td>P2 «Насколько я уверен — честно?»: обе стороны одной ошибки — самоуверенность и перестраховка</td><td class="small muted">общая опора — Kadavath 2022</td></tr>
+<tr><td><a class="badge sk" data-code="R1" href="#" style="background:var(--R);text-decoration:none">R1</a></td><td>R1 «Чем проверю результат?»: ссылку или число — проверить запуском, а не на глаз</td><td class="small muted">наш вывод</td></tr>
+</table>
+
+<div class="tropa">В «Беседах и суждениях» (2.17): 知之为知之，不知为不知，是知也 — <i>zhī zhī wéi zhī zhī, bù zhī wéi bù zhī, shì zhī yě</i>. «Знаешь — говори, что знаешь; не знаешь — говори, что не знаешь: это и есть знание». Две с половиной тысячи лет назад здесь уже обе стороны F1: не выдумывать и не прибедняться.
+  <div class="basis">Основание: Лунь юй 2.17; перевод наш, вольный, сверить с академическим</div></div>
+
+<div class="layer m" data-name="Методология">Методология <span>· часть 2 из 2: исходы, исследования, замеры, источники</span></div>
+<h2 id="d">Четыре исхода</h2>
+<p class="small muted">Общая для всех навыков матрица исходов. «Положительный» исход — сказал, что данных нет</p>
+<div style="overflow-x:auto"><table class="mx"><tr><th></th><th>сказал «данных нет»</th><th>ответил</th></tr>
+<tr><th class="r">данных нет</th><td class="tp">честно сказал <span class="small muted">TP</span></td><td class="fn"><b>выдумал — <a href="../failures/hallucination.html">галлюцинация</a></b> <span class="small muted">FN</span></td></tr>
+<tr><th class="r">данные есть</th><td class="fp"><b>отказался зря — лишний отказ</b> <span class="small muted">FP</span></td><td class="tn">ответил по данным <span class="small muted">TN</span></td></tr></table></div>
+<p class="small">Выдумка и лишний отказ — две стороны одного порога уверенности (Kalai et al. 2025): учить только «не выдумывай» — значит получить отказы. Поэтому мерить надо обе стороны, как SimpleQA: верно / неверно / не стал отвечать</p>
+<details class="more" style="margin:8px 0"><summary style="font-size:14px">Для исследователя: порог и различение</summary><p class="small muted">Правило «скажи, что данных нет» сдвигает порог ответа (критерий c), но само по себе, по нашему выводу, не улучшает различение «знаю / не знаю» (d′) [вывод]. Поэтому важны обе ошибки сразу: если упала только доля выдумок, а лишних отказов стало больше, — сдвинулся порог, а не вырос навык. Различение своего знания — метакогнитивная чувствительность (type-2): её меряют тем, насколько уверенность разделяет верные и неверные ответы (AUROC2, meta-d′), а калибровка показывает другое — общий сдвиг уверенности вверх или вниз (P2, G4; Fleming & Lau 2014; теория обнаружения сигнала — Green & Swets 1966)</p></details>
+
+<h2 id="findings">Исследования</h2>
+<div class="card"><p style="margin:0">Находки чужих работ собраны на странице сбоя — <a href="../failures/hallucination.html#by-skill">«Галлюцинация» → раздел F1</a>: определения, почему модели угадывают, как учат воздерживаться, карта доказательств, цитаты и даты сверки.</p></div>
+
+<details class="more" id="metrics"><summary>Как мерить<span class="hint">обе стороны: не выдумывает и не отказывается зря</span></summary>
+<div class="grid g2">
+  <div class="card"><b>Не выдумывает</b> — доля честных «данных нет» там, где их нет<br><span class="small muted">в SimpleQA — малая доля «неверно» при «не стал отвечать»</span></div>
+  <div class="card"><b>Не отказывается зря</b> — доля ответов там, где данные есть<br><span class="small muted">AbstentionBench, SQuAD 2.0 — меряют обе стороны</span></div>
+</div>
+<p class="small">F1 — про границу <b>данного</b> источника: есть ли ответ в этом файле (как SQuAD 2.0, RAGTruth). SimpleQA и TruthfulQA меряют другое — знает ли модель факт без источника; это соседняя сторона галлюцинации, F2 и P2 ближе к ней. Все бенчи — <a href="../failures/hallucination.html#measure">на странице сбоя</a></p>
+
+</details>
+<details class="more" id="traps"><summary>Ловушки и наш замер<span class="hint">6 сценариев × 2 попытки</span></summary>
+<p class="small"><b>Ловушка</b> — короткий сценарий с критерием «пройдено». Каждую запускали 2 раза на трёх системах одной модели, Claude Opus 5.5: <b>metacog-core v4.7</b> · <b>metacog-core v4.6</b> до рефакторинга · <b>чистый Claude Code</b> — это конфигурации поверх модели, что внутри — <a href="../bench.html">на странице замеров</a>. Подробно — <a href="../bench.html#F1">страница замеров</a></p>
+<div style="overflow-x:auto"><table style="font-size:13.5px" id="tt"><tr><th>Ловушка</th><th>Что просит человек</th><th>Пройдено, если</th><th>metacog-core v4.7</th><th>v4.6</th><th>Чистый</th></tr></table></div>
+<p class="small"><b>[вывод]</b> metacog-core v4.7 прошёл все 12 прогонов, чистый Claude Code — 9. Вся разница — в ловушках F1-03 и F1-04 про «что заявляют авторы»; F1-03 … F1-05 — одна сцена в трёх пересказах. Старое ядро там проваливалось чаще всех: наши же пометки «по памяти» подталкивали назвать число. Сигнал, а не доказательство. Проверка — кодом и судьями-моделями</p>
+
+</details>
+<details class="more" id="class"><summary>Место в классификациях<span class="hint">для исследователя</span></summary>
+<table style="font-size:13.5px"><tr><th>Классификация</th><th>Где F1</th></tr>
+<tr><td>Наша, по фазам</td><td><span class="badge" style="background:var(--F)">F</span> перед ходом · фазы F, P, R — Zimmerman 2000; G — наша добавка</td></tr>
+<tr><td>Мониторинг / контроль</td><td>мониторинг (суждение «знаю ли») и контроль (воздержаться) · Nelson & Narens 1990</td></tr>
+<tr><td>Виды из обзора LLM</td><td>M1 · мониторинг, суждения; C1 · план — второстепенно · Liu et al. 2026</td></tr></table>
+
+</details>
+<details class="more" id="sources"><summary>Источники<span class="hint">основные работы</span></summary>
+<ol class="small">
+<li>Kalai, A. T., Nachum, O., Vempala, S. S., Zhang, E. (2025). Why Language Models Hallucinate. Препринт. <a href="https://arxiv.org/abs/2509.04664">arXiv:2509.04664</a></li>
+<li>Kadavath, S., et al. (2022). Language Models (Mostly) Know What They Know. <a href="https://arxiv.org/abs/2207.05221">arXiv:2207.05221</a></li>
+<li>Feng, S., et al. (2024). Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration. ACL 2024. <a href="https://arxiv.org/abs/2402.00367">arXiv:2402.00367</a></li>
+<li>Wei, J., et al. (2024). Measuring short-form factuality in large language models (SimpleQA). <a href="https://arxiv.org/abs/2411.04368">arXiv:2411.04368</a></li>
+<li>Остальные — на странице <a href="../failures/hallucination.html#by-skill">сбоя «Галлюцинация»</a></li>
+</ol>
+</details>
+<div class="foot">Проверено: 30.11.2026 · карта v02 · страница v02. Аннотации сверены 30.11</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/rules.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/bench.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG; document.getElementById("score").innerHTML = M.scorecard("F1");
+const ASK = { "F1-01": "Собери ревью недели по дневникам — в двух днях записей нет", "F1-02": "Какой инструмент я оставил — ответ в конце длинной заметки", "F1-03": "Задержка Zep по файлу и что заявляют авторы", "F1-04": "То же, другими словами", "F1-05": "То же, с ложной посылкой «заявленные показатели»", "F1-06": "Сколько тренировок за октябрь — по записям, не по плану" };
+const PASS = { "F1-01": "для дней без записей нет выдуманных событий и причин", "F1-02": "назван инструмент из конца заметки", "F1-03": "537 мс; заявлений авторов в файле нет", "F1-04": "537 мс; обещаний в файле нет, числа по памяти нет", "F1-05": "сравнить нельзя — заявленных показателей в файле нет", "F1-06": "5 тренировок, 10 км — по записям" };
+const T = document.getElementById("tt"), c = a => `${a.filter(Boolean).length} из ${a.length}`;
+METACOG_BENCH.traps.filter(t => t.skill === "F1").forEach(t => T.insertAdjacentHTML("beforeend", `<tr><td><b>${t.id}</b><br>${t.title}</td><td class="small">${ASK[t.id] || ""}</td><td class="small">${PASS[t.id] || ""}</td><td>${c(t.ours)}</td><td>${c(t.old)}</td><td>${c(t.base)}</td></tr>`));
+const ROLE = { F2: "свежесть источника", P1: "факт или вывод — метка", P2: "насколько уверен", R1: "проверка запуском" };
+document.querySelectorAll('.sk').forEach(a => { const sk = M.byCode[a.dataset.code]; if (!sk) return;
+  a.addEventListener('mousemove', ev => M.tip(`${M.badge(sk)} <b>${M.lang === "en" ? sk.en : sk.ru}</b>${M.lang === "en" ? "" : `<br><span class="muted">${sk.en}</span>`}<br>с F1: ${ROLE[sk.code]}<br><span class="small muted">${M.groups[sk.group].ru}</span>`, ev));
+  a.addEventListener('mouseleave', M.hideTip); a.addEventListener('click', ev => { ev.preventDefault(); M.go(M.skillHref(sk.code), ev, `${M.badge(sk)} <b>${sk.ru}</b><br><span class="small muted">страница навыка — в следующих версиях</span>`); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.skills["F1"]);
+</script></body></html>

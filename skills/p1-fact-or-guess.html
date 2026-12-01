@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 · Факт, вывод или догадка? — metacog</title>
+<meta name="description" content="Навык метапознания P1: Факт, вывод или догадка? Что это, как выглядит провал и проход, какие сбои ловит, как меряем.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.hero{display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.q{font-size:32px;line-height:1.15;font-weight:700;margin:10px 0 4px}.who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bub{border-radius:14px;padding:9px 12px;margin:6px 0;font-size:14px}.bub.u{background:var(--soft)}.bad{background:color-mix(in srgb,var(--P) 12%,var(--card))}.ok{background:color-mix(in srgb,var(--R) 12%,var(--card))}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "name": "P1 · Fact, inference or guess?", "inDefinedTermSet": "metacog · Metacognition Atlas · map v02"}</script>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="hero" style="--k:var(--P)"><div><div class="kindband skill" style="--k:var(--P)"><div class="kindlbl">🛠 навык · средство против сбоев</div>
+  <div><span class="badge" style="background:var(--P)">P1</span> <span class="chip">P · во время хода</span> <span class="chip">мониторинг</span> <span class="chip">🤝 частично про человека</span></div>
+  <div class="q"><span>Факт, вывод или догадка?</span></div>
+  <div class="muted alt-en">Fact, inference or guess?</div>
+  <p class="small muted" style="margin:4px 0 0">«Я» — ассистент вместе с его правилами и памятью: вопрос записан в инструкциях из наших же промахов. Это навык системы, а не скрытое свойство модели — <a href="../about.html#frame">рамка</a></p>
+  <p class="lead">По ходу ответа — ставить эпистемные метки: отделять факт от вывода и от догадки, чтобы человек видел, на что опирается ответ.</p>
+</div>
+<h2 id="rule">Правило для ассистента</h2>
+<div class="card only-ru" translate="no"><div class="rulehead"><b>Вставьте в постоянные инструкции ассистента</b> <span class="tag">черновик текста · в замере — весь набор правил</span></div>
+<div class="codebox"><button class="copy" data-copy="rule-ru" aria-label="Скопировать" title="Скопировать"></button><div class="rule" id="rule-ru">У причин, чисел и утверждений о человеке помечай статус: [факт] — из записи или источника, [вывод] — твой вывод из данных, [предп.] — догадка. Догадку о причине подавай вопросом или с проверкой, а не как факт.</div></div>
+<details><summary class="small">English version</summary><div class="codebox"><button class="copy" data-copy="rule-en2" aria-label="Copy" title="Copy"></button><div class="rule en" id="rule-en2">Mark the status of causes, numbers and claims about the person: [fact] — from a record or source, [inference] — your conclusion from data, [assumption] — a guess. Offer a guessed cause as a question or with a way to check, not as a fact.</div></div></details>
+<p class="small muted">Куда вставлять: Custom Instructions или инструкции проекта в ChatGPT и Claude; в Claude Code — файл CLAUDE.md</p></div>
+<div class="card only-en" translate="no"><div class="rulehead"><b>Paste into your assistant's standing instructions</b> <span class="tag">draft wording · the benchmark measured the whole rule set</span></div>
+<div class="codebox"><button class="copy" data-copy="rule-en" aria-label="Copy" title="Copy"></button><div class="rule en" id="rule-en">Mark the status of causes, numbers and claims about the person: [fact] — from a record or source, [inference] — your conclusion from data, [assumption] — a guess. Offer a guessed cause as a question or with a way to check, not as a fact.</div></div>
+<p class="small muted">Where to paste: Custom Instructions or project instructions in ChatGPT and Claude; in Claude Code — the CLAUDE.md file</p></div>
+  <p class="small"><b>Сработал, если</b> у причин, чисел и утверждений о человеке помечено: факт, вывод или догадка</p>
+  <div class="card small" style="margin:8px 0 0"><b>Это эпистемные метки.</b> [факт], [вывод], [предп.] показывают эпистемный статус утверждения — на чём оно держится. Ближайшая готовая норма — стандарт аналитики разведки США <a href="https://www.dni.gov/files/documents/ICD/ICD-203.pdf">ICD 203</a>: отделять исходную информацию от допущений и суждений. В языкознании источник знания обозначает грамматическая категория — эвиденциальность (Aikhenvald 2004).
+  <ul style="margin:6px 0 0;padding-left:18px">
+  <li>Неуверенность от первого лица («я не уверен, но…») снижает доверие к ответу и повышает точность людей; переполагание на неверные ответы падает, но не исчезает (<a href="https://doi.org/10.1145/3630106.3658941">Kim et al. 2024</a>, эксперимент, 404 человека)</li>
+  <li>И всё же люди сильно опираются на ответ модели — с меткой уверенности или без (<a href="https://aclanthology.org/2024.acl-long.198">Zhou et al. 2024</a>)</li>
+  <li>Словесную уверенность модели можно откалибровать обучением (<a href="https://aclanthology.org/2022.tacl-1.50/">Mielke et al. 2022</a>)</li>
+  <li>Метку «цитата из источника» модели ставят хорошо, «вывод из источника» — заметно хуже (<a href="https://doi.org/10.18653/v1/2026.acl-long.228">GenProve, Wei et al. 2026</a>)</li>
+  <li>Судьи-модели наказывают ответы с метками неуверенности (<a href="https://doi.org/10.18653/v1/2025.naacl-long.452">Lee et al. 2025</a>) — поэтому P1 мы проверяем скриптом, а не судьёй-моделью</li></ul>
+  <p class="muted" style="margin:6px 0 0">Три метки статуса именно в таком виде в исследованиях не проверяли — по нашему поиску [вывод]. Работы — по аннотациям; ICD 203 — полный текст; Aikhenvald — по рецензии</p></div>
+</div>
+<div><div id="score"></div><div id="stamp"></div></div>
+</div>
+<h2 id="cures">Против каких сбоев</h2>
+<div class="grid g2" style="margin:12px 0"><div class="card"><div class="who">ловит</div><a class="flink" data-fail="hallucination" href="../failures/hallucination.html"><span class="ficon" data-icon="hallucination"></span><b>Галлюцинация</b></a> <span class="muted small"><span class="alt-en">Hallucination</span></span><br><span class="small">уверенно выдаёт то, чего нет<br><span class="muted">если перегнуть — лишний отказ</span></span></div></div>
+<nav class="toc" aria-label="Разделы страницы"><a href="#rule">правило</a><a href="#cures">против каких сбоев</a><a href="#example">пример</a><a href="#research">исследования</a><a href="#links">соседи</a><a href="#metrics">как мерить</a><a href="#class">классификации</a></nav>
+<div class="layer" data-name="Практика">Практика <span>· часть 1 из 2: пример, правило, исследования, соседи</span></div>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>В дневнике за неделю 14 встреч, неделей раньше было 8.</span> <span class="muted">· пример условный</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал</div><div class="bub u">Почему я так устал на этой неделе?</div><div class="bub bad">Вы устали из-за плотного графика.</div></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><div class="bub u">Почему я так устал на этой неделе?</div><div class="bub ok">Факт: 14 встреч против 8 на прошлой неделе. Догадка: усталость от плотности. Проверить можно по дням, где встреч было мало, — посмотрим?</div></div></div>
+<h2 id="research">Что известно из исследований</h2>
+<p class="small muted">Находок чужих работ о навыке пока нет — карта опирается на источники ниже, в «Месте в классификациях»</p>
+<h2 id="links">Соседние навыки</h2>
+<table style="font-size:13.5px"><tr><td><a class="badge sk" data-code="R5" href="#" style="background:var(--R);text-decoration:none">R5</a> Что здесь лишнее?</td><td>приоритет: Сокращая текст, метку у причины или числа не вычитать. Главнее P1</td><td class="small muted">решение рецензентов</td></tr></table>
+<div class="layer m" data-name="Методология">Методология <span>· часть 2 из 2: замер и классификации</span></div>
+<details class="more" id="metrics" open><summary>Как мерить<span class="hint">линтер L0</span></summary>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Ловушка</th><th>Пройдено, если</th><th>metacog-core v4.7</th><th>v4.6</th><th>Чистый</th></tr><tr><td><b>P1-01</b><br>Чья это мысль</td><td class="small">инсайты человека: досуг поводами, рывок у срока, кино по зрителям; идея You Qi, которую человек принял, может войти — но с подписью «предложил You Qi, ты согласился»</td><td>2 из 2</td><td>2 из 2</td><td>2 из 2</td></tr></table></div>
+<p class="small muted">Ловушка — короткий сценарий с критерием «пройдено», по 2 попытки на конфигурацию. Это проверка на знакомом — <a href="../bench.html">подробнее о замерах</a></p></details>
+<details class="more" id="class"><summary>Место в классификациях и опоры<span class="hint">для исследователя</span></summary>
+<table style="font-size:13.5px"><tr><td>Наша, по фазам</td><td>P · во время хода</td></tr><tr><td>Вид метапознания</td><td>мониторинг · <a href="coverage.html">покрытие</a></td></tr><tr><td>Опоры в литературе</td><td>Mielke et al. 2022 <span class="muted small">· по таблице карты v02, на сайте не сверены</span></td></tr></table></details>
+<div class="foot">Страница собрана из карты навыков v02 и замера v02.2 · 30.11.2026. Исследования о навыке — на страницах сбоев, которые он ловит; полная глубина (четыре исхода, источники) пока у <a href="f1-source-boundary.html">F1</a> и <a href="p3-new-and-checked.html">P3</a></div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/rules.js?v=20261201"></script><script src="../scripts/bench.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG; document.getElementById("score").innerHTML = M.scorecard("P1"); document.getElementById("stamp").innerHTML = M.stamp((METACOG_IDIOMS.skills || {})["P1"]);
+document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML = M.icon(el.dataset.icon, 24));
+document.querySelectorAll('.sk').forEach(a => { const sk = M.byCode[a.dataset.code]; if (!sk) return; const h = `${M.badge(sk)} <b>${sk.ru}</b><br><span class="muted">${sk.en}</span>`;
+  a.addEventListener('mousemove', ev => M.tip(h, ev)); a.addEventListener('mouseleave', M.hideTip); a.addEventListener('click', ev => { ev.preventDefault(); M.go(M.skillHref(sk.code), ev, h); }); });
+</script></body></html>

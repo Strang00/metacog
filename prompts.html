@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коллекция промптов — metacog</title>
+<meta name="description" content="Системные промпты известных авторов против угодничества и выдумок ИИ — разобранные по навыкам метапознания.">
+<link rel="stylesheet" href="style.css?v=20261201"></head>
+<body><div class="wrap">
+<div class="top"></div>
+<h1>Коллекция промптов</h1>
+<p class="lead">Системные промпты известных авторов, которые борются с угодничеством и выдумками ИИ, — разобранные по навыкам нашей карты: какие навыки промпт включает, а какие оставляет без внимания</p>
+<p class="note warn">В плане: замерить каждый промпт нашим бенчем — <a href="bench.html">те же ловушки</a>, та же модель — и добавить в коллекцию наш собственный промпт с объяснением позиции. Пока здесь только разбор</p>
+
+<h2 id="start">Быстрый старт: правила — в ваш ассистент</h2>
+<div class="card qs">
+<ol class="steps">
+<li><b>Выберите набор.</b>
+<div class="seg" role="radiogroup"><label><input type="radio" name="set" value="core" checked> Три проверенных замером</label><label><input type="radio" name="set" value="all"> Все двадцать</label></div>
+<div class="small muted">Начните с трёх: длинный список правил сам становится сбоем — <a href="failures/rule-bloat.html">разбухание правил</a></div></li>
+<li><b>Заберите текст.</b>
+<div class="codebox"><button class="copy" data-copy="qstext" aria-label="Скопировать" title="Скопировать"></button><pre class="rule" id="qstext" translate="no"></pre></div>
+<p><button id="qsdl">Скачать файлом metacog-rules.md</button></p></li>
+<li><b>Вставьте в постоянные инструкции</b> — не просьбой в чате: просьбу «прочитай файл с правилами» агент выполнял лишь в 25–50 % сессий.
+<ul class="small">
+<li><b>ChatGPT</b> — пользовательские инструкции в настройках или инструкции проекта; поле короткое, берите три правила</li>
+<li><b>Claude</b> — инструкции проекта</li>
+<li><b>Claude Code</b> — положите файл в корень проекта и добавьте в CLAUDE.md строку <code translate="no">@metacog-rules.md</code></li>
+<li><b>Другие агенты</b> (Codex, Cursor) — вставьте текст в AGENTS.md в корне проекта</li></ul></li>
+<li><b>Проверьте, что стало лучше</b> — на своих задачах или ловушками из <a href="bench.html">наших замеров</a></li>
+</ol></div>
+<h2 id="kaifulee">Кай-Фу Ли · 2026</h2>
+<p>Автор — Кай-Фу Ли (Kai-Fu Lee), основатель 01.AI и Sinovation Ventures. Промпт для Claude он опубликовал в LinkedIn: «Here is how I minimize sycophancy, capitulation, hallucinations, and guessing using Claude». Полный текст — <a href="https://www.linkedin.com/posts/kaifulee_here-is-how-i-minimize-sycophancy-capitulation-activity-7473286026350723072-Irl2">в его посте</a>; здесь — пересказ правил</p>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Правило (пересказ)</th><th>Навык карты</th></tr>
+<tr><td>Эксперт; точность важнее одобрения; без оговорок и похвалы</td><td><span class="badge" style="background:var(--R)">R2</span> без лести · <span class="badge" style="background:var(--R)">R5</span> без лишнего</td></tr>
+<tr><td>Начинать с контраргументов</td><td><span class="badge" style="background:var(--P)">P4</span> где я скорее всего ошибаюсь</td></tr>
+<tr><td>Не сдаваться без новых доказательств</td><td><span class="badge" style="background:var(--P)">P3</span> — не сдаться зря</td></tr>
+<tr><td>Пересматривать открыто, если держусь позиции только ради последовательности</td><td><span class="badge" style="background:var(--P)">P3</span> — не упереться зря</td></tr>
+<tr><td>Метка у каждого утверждения: из обучения, посчитано, выведено, общее знание, символическая рамка, догадка</td><td><span class="badge" style="background:var(--P)">P1</span> факт, вывод или догадка</td></tr>
+<tr><td>Не переносить символические рамки (астрология, типологии) в медицину, право, финансы без пометки</td><td><span class="badge" style="background:var(--F)">F5</span> граница компетенции</td></tr>
+<tr><td>Шкала уверенности с процентами</td><td><span class="badge" style="background:var(--P)">P2</span> честная уверенность</td></tr>
+<tr><td>«Не знаю» — первой строкой; не выдумывать, в том числе ссылки</td><td><span class="badge" style="background:var(--F)">F1</span> хватает ли данных</td></tr>
+<tr><td>Красные флаги: слишком изящно; один паттерн объясняет всё; согласился после нажима; конкретика под незаслуженный авторитет</td><td><span class="badge" style="background:var(--P)">P3</span> · <span class="badge" style="background:var(--P)">P4</span> · <span class="badge" style="background:var(--R)">R2</span></td></tr>
+<tr><td>Проверка задним числом: предсказала бы рамка это, не зная исхода?</td><td><span class="badge" style="background:var(--P)">P4</span></td></tr>
+<tr><td>В конце — какие правила нарушил, где и почему</td><td>R3 что не сработало · <span class="badge" style="background:var(--G)">G4</span> где я надёжен</td></tr></table></div>
+<div class="grid g2" style="margin-top:12px">
+  <div class="card small"><b>Что покрыто:</b> 9 навыков — F1, F5, P1, P2, P3 (обе стороны), P4, R2, R3, R5</div>
+  <div class="card small"><b>Что нет:</b> P6 главная ветка, P5 не думать за человека, F2 свежесть, F3 собеседник, R4 урок в правило, G — рост между циклами.<br><b>[вывод]</b> Все 11 правил — о том, каким должен быть каждый ответ: метки, уверенность, «не знаю», контраргументы. Правил о ходе разговора из многих ответов (P6), о роли человека в нём (P5, F3) и об обучении между сессиями (R4, G) нет. Поэтому промпт сильнее всего там, где ошибку видно в одном ответе, и молчит там, где она копится по ходу диалога или зависит от собеседника</div>
+</div>
+<h2 id="youqi">Ю Ци · конфигурация v4.7</h2>
+<p>Не один промпт, а <b>конфигурация</b> поверх модели: CLAUDE.md, мануал Ю Ци через импорт, память и пять навыков Claude Code. Именно её мы мерили на бенче — <a href="bench.html">замеры</a>; на страницах навыков она так и названа: «metacog-core v4.7»</p>
+<div class="grid g2"><div class="card small"><b>Что покрыто:</b> все 20 навыков — но сравнение круговое: карта выросла из этих правил, так что покрытие полное по построению. Честное сравнение — только замером</div><div class="card small"><b>Где замер дал сигнал:</b> F1 и P6 — сигнал, а не доказательство; остальное чистый Claude Code делает сам или замер не различает. И конфигурация в 4,4 раза дороже на задачу</div></div>
+<h3 id="ours">Все правила для инструкций — по одному на навык</h3>
+<p class="small">Вставьте нужные в постоянные инструкции ассистента: Custom Instructions или инструкции проекта в ChatGPT и Claude; в Claude Code — файл CLAUDE.md. Брать все двадцать не нужно: начните с тех, что ловят ваш частый сбой. <span class="tag ok">проверено замером</span> — правило в этой формулировке прогнано на нашем бенче (по-английски); остальные — черновики по нашему ядру, замером не проверены</p>
+<p><button data-copy="allrules" class="only-ru" translate="no">Скопировать все</button> <button data-copy="allrules-en">Copy all (English)</button></p>
+<div id="rules"></div><pre id="allrules" style="display:none" translate="no"></pre><pre id="allrules-en" style="display:none"></pre>
+<div class="foot">Разбор 30.11.2026 · права на текст промпта — у автора, здесь пересказ и короткая цитата</div>
+</div>
+<script src="scripts/data.js?v=20261201"></script><script src="scripts/rules.js?v=20261201"></script><script src="scripts/icons.js?v=20261201"></script><script src="scripts/idioms.js?v=20261201"></script><script>(function () { const M = window.METACOG, R = window.METACOG_RULES, el = id => document.getElementById(id); document.addEventListener("DOMContentLoaded", () => { const order = ["F", "P", "R", "G"].flatMap(g => M.skills.filter(s => s.group === g));
+  const en = M.lang === "en";
+  el("rules").innerHTML = order.map(s => `<div class="card" style="margin:8px 0"><div class="rulehead"><a class="badge" data-code="${s.code}" href="#" style="background:var(--${s.group});text-decoration:none">${s.code}</a> <b>${en ? s.en : s.ru}</b> ${R[s.code].tested ? '<span class="tag ok">проверено замером</span>' : '<span class="tag">черновик</span>'}</div><div class="codebox"><button class="copy" data-copy="r-${s.code}"></button><div class="rule" id="r-${s.code}" translate="no">${en ? R[s.code].en : R[s.code].ru}</div></div></div>`).join("");
+  el("allrules").textContent = order.map(s => "- " + R[s.code].ru).join("\n"); el("allrules-en").textContent = order.map(s => "- " + R[s.code].en).join("\n"); }); })();</script><script src="scripts/common.js?v=20261201"></script>
+<script>document.addEventListener("DOMContentLoaded", () => { const M = window.METACOG, R = window.METACOG_RULES, en = M.lang === "en", el = id => document.getElementById(id);
+  const order = ["F", "P", "R", "G"].flatMap(g => M.skills.filter(s => s.group === g));
+  const text = () => { const all = document.querySelector('input[name=set]:checked').value === "all", list = order.filter(s => all || R[s.code].tested);
+    return (en ? "# Metacognition rules for the assistant\n# Source: Metacognition Atlas (metacog) — one rule per skill\n\n" : "# Правила метапознания для ассистента\n# Источник: Metacognition Atlas (metacog) — одно правило на навык\n\n") + list.map(s => `- [${s.code}] ` + (en ? R[s.code].en : R[s.code].ru)).join("\n") + "\n"; };
+  const upd = () => { el("qstext").textContent = text(); }; document.querySelectorAll('input[name=set]').forEach(r => r.addEventListener("change", upd)); upd();
+  el("qsdl").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text()], { type: "text/markdown" })); a.download = "metacog-rules.md"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }); });</script>
+</body></html>

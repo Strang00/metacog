@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>metacog · Атлас метапознания</title>
+<meta name="description" content="Карта навыков метапознания для пары «человек + ИИ»: двадцать вопросов, которые ассистент задаёт себе, сбои, которые они ловят, исследования и замеры.">
+<link rel="stylesheet" href="style.css?v=20261201">
+<style>.p{display:block;text-decoration:none;color:inherit}.p:hover{border-color:var(--ink2)}.p h3{margin:0 0 4px}.q{font-size:13.5px;color:var(--ink2)}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.tracks .col{display:flex;flex-direction:column}.tracks .col>h3{margin:0 0 8px}.cells{display:grid;grid-auto-rows:1fr;gap:12px;flex:1}.cells .card{display:flex;flex-direction:column}
+@media(max-width:760px){.tracks{grid-template-columns:1fr}}
+.atlasbox{display:block}.atlas svg{width:100%;height:auto;display:block}.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.views>.small{grid-column:1/-1;margin:0!important}.vthumb{display:block;text-decoration:none;color:var(--ink2);font-size:12.5px;line-height:1.35}.vthumb img{width:100%;aspect-ratio:760/539;object-fit:cover;object-position:top left;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:4px}.vthumb:hover img{border-color:var(--ink2)}
+@media(max-width:760px){.views{grid-template-columns:1fr 1fr}}
+.intro{font-size:17px;line-height:1.6;max-width:760px}</style></head>
+<body><div class="wrap">
+<div class="top"></div>
+<h1>Атлас метапознания</h1>
+<p class="lead" style="margin-top:4px">Метапознание — умение замечать, как идёт своё мышление, и поправлять его. Здесь — двадцать таких навыков для ИИ-ассистента и пары «человек + ИИ»: что делать, чтобы ИИ не выдумывал, не поддакивал и не терял нить разговора.</p>
+
+
+<div class="entries" id="entry"><div class="small muted" style="margin:0 0 6px">Что беспокоит в ассистенте?</div>
+<div class="grid g2">
+<a class="card p" href="failures/sycophancy.html"><h3>Поддакивает</h3><div class="q">Стоит возразить — и он меняет верный ответ. Сбой «угодничество», навыки P3 и R2</div></a>
+<a class="card p" href="failures/hallucination.html"><h3>Выдумывает</h3><div class="q">Уверенно называет числа и факты, которых нет в источнике. Сбой «галлюцинация», навыки F1, P1, P2, R1</div></a>
+</div>
+<p class="small" style="margin:8px 0 0"><b>Сразу к делу:</b> <a href="prompts.html#start">быстрый старт</a> — правила в ваш ассистент за пять минут. Разобраться целиком — <a href="#atlas">атлас ниже</a></p></div>
+<div class="intro">
+<p>Чем более ответственные задачи я делегировал ИИ-ассистенту, тем острее вставал вопрос качества мышления ИИ и доверия: могу ли я положиться на выводы ИИ и до какой степени я могу доверить ИИ решить мою задачу?</p>
+<p>Ответ я нашёл в метапознании — навыках, которыми и ИИ, и человек следят за своим мышлением и направляют его. Хорошая новость в том, что на метакогницию моделей можно влиять даже без переобучения. Здесь собраны мои находки и решения: измеримый и понятный набор навыков со ссылками на научные работы. <a href="about.html#story">Как я пришёл к этому</a></p>
+</div>
+
+<div class="card frame" style="margin:14px 0;border-left:4px solid var(--ink2)"><b>Чьё это метапознание.</b> Навык здесь — не скрытое свойство модели, а вопрос-правило в постоянных инструкциях ассистента, проверенный на ловушках. Метапознанием обладает система: модель + её правила и память + человек, который ставит задачи и поправляет. Знание «где я ошибаюсь» система записала из своих промахов, а модель его исполняет — например, выносит проверку наружу: читает источник, запускает, измеряет, спрашивает человека. <a href="about.html#frame">Подробнее о рамке</a></div>
+<div class="card small" id="basis" style="margin:0 0 14px"><b>На чём стоит карта</b>
+<p style="margin:6px 0 0">Метапознание — всегда пара «заметить → сделать» (Nelson &amp; Narens 1990). Модели плохо исправляют себя без внешнего сигнала (Huang et al. 2024; Tyen et al. 2024) — поэтому навыки выносят проверку наружу. Метапознание пары «человек + ассистент» — законный объект, а не натяжка (Hadwin et al. 2018). Главный обзор — Liu et al. 2026.</p>
+<p style="margin:6px 0 0"><a href="sources.html#basis">Девять опорных работ и что из каждой взяли</a> — на странице «Источники»</p></div>
+
+<h2 id="atlas">Атлас: какие навыки ловят какие сбои</h2>
+<div class="atlasbox">
+<div class="card atlas"><div class="desk-only"><svg class="viz" id="links" role="img" aria-label="Связи: сбои ИИ и навыки, которые их ловят"></svg>
+<div class="small muted">Сплошная линия — связь записана в карте навыков, пунктир — наш вывод. Наведите на сбой или навык — останутся только его связи; клик — страница</div></div>
+<div class="mob-only" id="alist"></div></div>
+<div class="views"><div class="small muted" style="margin-bottom:6px">Другие виды атласа — что каждый показывает</div>
+<a class="vthumb" href="failures/rings.html"><img src="img/rings.png" alt="" loading="lazy"><span><b>Кольца</b> — какой сбой ловят несколько навыков</span></a>
+<a class="vthumb" href="skills/wheel.html"><img src="img/loop.png" alt="" loading="lazy"><span><b>Колесо</b> — когда нужен навык, порядок и приоритет</span></a>
+<a class="vthumb" href="skills/coverage.html"><img src="img/coverage.png" alt="" loading="lazy"><span><b>Покрытие</b> — где на карте пробелы</span></a>
+<a class="vthumb" href="skills/index.html"><img src="img/list.png" alt="" loading="lazy"><span><b>Список</b> — все 20 навыков в таблице</span></a>
+</div></div>
+<p class="small muted" id="why-map">См. также: <a href="about.html#questions">Почему вопросы</a>, <a href="about.html#groups">Четыре группы</a>, <a href="about.html#frame">Рамка исследования</a>, <a href="about.html#glossary">Словарь</a></p>
+<h2>С чего начать</h2>
+<div class="grid g3">
+  <a class="card p track1" href="prompts.html#start"><h3>Быстрый старт</h3><div class="q">Правила метапознания — в ваш ассистент за пять минут: скопировать или скачать файлом, и куда вставить в ChatGPT, Claude и Claude Code</div></a>
+  <a class="card p track1" href="prompts.html"><h3>Промпты известных авторов</h3><div class="q">Разбор по навыкам: что промпт включает, а что упускает. Первый — Кай-Фу Ли</div></a>
+  <a class="card p track2" href="bench.html"><h3>Наши замеры</h3><div class="q">Пилотный срез: 28 сценариев × 2 попытки, наши правила против чистого Claude Code</div></a>
+</div>
+<h3 id="tips" style="margin:18px 0 6px">Три совета, если подключаете правила сами</h3>
+  <ol style="padding-left:20px;margin:0">
+  <li><b>Правило — в контекст, а не просьбой.</b> Вставляйте правила в постоянные инструкции — Custom Instructions, инструкции проекта, а в Claude Code — импортом в CLAUDE.md. Просьбу «прочитай файл с правилами» агент выполнял лишь в 25–50 % сессий</li>
+  <li><b>Сначала проверьте ИИ без правил.</b> 20 из 28 наших ловушек чистый Claude Code прошёл без правил в обеих попытках. Правило нужно, только если ваша норма личная или ИИ от неё отклоняется</li>
+  <li><b>Поправили ИИ — запишите случай ловушкой.</b> Прогноз — до прогона, оценка — кодом и судьёй другой модели</li></ol>
+<h2 id="next">Куда движемся</h2>
+<p style="margin:0 0 6px">Что хочется выяснить:</p>
+  <ul style="padding-left:20px;margin:0">
+  <li><b>Помогает ли это мне на самом деле</b> — двигает ли связка «я + ассистент» к моим целям и где съедает время вместо пользы. Главный вопрос следующего цикла</li>
+  <li><b>Честный тест</b> — ловушки от чужих авторов и моделей, после заморозки версии</li>
+  <li><b>Полнота карты</b> — закрыть пробелы матрицы или доказать, что они не нужны</li>
+  <li><b>Сравнение конфигураций и моделей</b> — Ю Ци, промпты из коллекции, разные модели на тех же ловушках; на странице навыка — выбор, с чем сравнивать</li></ul>
+<p style="margin:14px 0 0">Ближайшие задачи и идеи на развитие — в <a href="changes.html#plan">«Что нового»</a></p>
+<p id="more" style="margin-top:28px">Словарь, как мы строили карту, рамка и как поучаствовать или связаться со мной — <a href="about.html">в «О проекте»</a></p>
+<div class="foot">metacog v01 · 01.12.2026 · что изменилось — <a href="changes.html">«Что нового»</a></div>
+</div>
+<script src="scripts/data.js?v=20261201"></script><script src="scripts/icons.js?v=20261201"></script><script src="scripts/common.js?v=20261201"></script><script src="scripts/atlas.js?v=20261201"></script>
+<script>document.addEventListener("DOMContentLoaded", () => { const M = window.METACOG; M.drawLinks(document.getElementById("links"), M.ATLAS()); M.drawAtlasList(document.getElementById("alist")); });</script>
+</body></html>

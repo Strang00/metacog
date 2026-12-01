@@ -1,0 +1,202 @@
+/* metacog · прототип v01 · общий стиль */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --soft:#F1ECE4; --ink:#2B2B2B; --ink2:#5E5A55; --muted:#6E6962; --line:#E2DDD3;
+  --F:#1C5CAB; --P:#B8471D; --R:#0F7A52; --G:#8E2F8A; --star:#C9A000; --node:#F2C94C; --glow:rgba(242,201,76,.35);
+  --agent:#2F6F8F; --llm:#4A8FD9; --human:#C27C2C; --pair:#8E5FB5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161B; --card:#1C1F26; --soft:#232731; --ink:#ECE8E1; --ink2:#B7B1A8; --muted:#9A958D; --line:#2E333D;
+    --F:#5B93E0; --P:#E07A4F; --R:#3FB687; --G:#C273BE; --node:#F2C94C; --glow:rgba(242,201,76,.25);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--F)}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.top .brand{font-weight:700;letter-spacing:.02em}
+.top .ver{font:500 12px "JetBrains Mono",monospace;color:var(--muted);background:var(--soft);border-radius:4px;padding:2px 6px}
+.top nav a{margin-right:12px;font-size:14px;color:var(--ink2);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+h1{font-size:30px;line-height:1.2;margin:16px 0 6px}
+h2{font-size:21px;margin:36px 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+.lead{font-size:18px;color:var(--ink2);max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.badge{background:var(--ink2);display:inline-block;font:700 12px "JetBrains Mono",monospace;color:#fff;border-radius:6px;padding:2px 7px;vertical-align:2px}
+/* метки — плоские, без рамки: на них не нажимают. Рамка и круглая форма — только у того, что нажимается (вкладки, оглавление, кнопки) */
+.chip,.tag{display:inline-block;font-size:12.5px;border:0;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;color:var(--ink2);background:var(--soft)}
+.tag.ok{color:#2E7D32;background:color-mix(in srgb,#2E7D32 12%,var(--card))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.ok{color:#9CD67D}}
+.muted{color:var(--muted)} .small{font-size:14px}
+.note{font-size:14px;color:var(--ink2);border-left:3px solid var(--line);padding:4px 10px;margin:10px 0}
+.warn{border-left-color:var(--star)}
+.tropa{background:var(--soft);border-radius:14px;padding:14px 18px;margin:22px 0;position:relative}
+.tropa::before{content:"А если свернуть с тропы…";display:block;font-weight:600;font-size:13px;letter-spacing:.03em;color:var(--G);margin-bottom:4px}
+.tropa .basis{font-size:12px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);align-items:center}
+.legend label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+.legend .sw{display:inline-block;width:26px;height:0;border-top:2.5px solid}
+.tip{position:fixed;pointer-events:none;z-index:9;max-width:340px;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}
+.tip b{font-weight:600}
+svg text{font-family:Inter,system-ui,sans-serif}
+.viz{width:100%;height:auto;display:block}
+.dim{opacity:.12;transition:opacity .15s}
+.hl{opacity:1!important}
+.pill{font:500 12px "JetBrains Mono",monospace;letter-spacing:.05em;white-space:nowrap}
+.foot{margin-top:48px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:640px){ table{display:block;overflow-x:auto} h1{font-size:24px} .lead{font-size:16px} th,td{padding:6px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+
+/* v02 · навигация по сайту и странице */
+.site{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -16px 8px;padding:8px 16px}
+.site .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.site .brand{font-weight:700;text-decoration:none;color:var(--ink)}
+.site .links{display:flex;gap:4px;flex-wrap:wrap}
+.site .links a,.site .links span{font-size:14px;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink2)}
+.site .links a:hover{background:var(--soft);color:var(--ink)}
+.site .links a.cur{background:var(--ink);color:var(--bg)}
+.site .links span{color:var(--muted);cursor:default}
+.site details{display:none}
+.toc{position:sticky;top:46px;z-index:7;background:var(--bg);display:flex;gap:4px 16px;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:6px 0;margin:8px 0;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{font-size:13.5px;border:0;border-bottom:1px solid transparent;padding:2px 0;text-decoration:none;color:var(--ink2);background:none}.toc a:hover{border-bottom-color:var(--ink2)}
+.toc a.on{border-bottom:2px solid var(--ink2);color:var(--ink)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:18px;display:none;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+@media (max-width:760px){
+  .site .links{display:none}
+  .site details{display:block;margin-left:auto}
+  .site summary{list-style:none;cursor:pointer;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .site summary::-webkit-details-marker{display:none}
+  .site details[open] .menu{position:absolute;right:16px;top:44px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:flex;flex-direction:column;min-width:220px}
+  .site .menu a,.site .menu span{padding:10px 12px;font-size:15px;text-decoration:none;color:var(--ink);border-radius:10px}
+  .site .menu span{color:var(--muted)}
+  .toc{top:44px}
+}
+
+/* v02 · вкладки раздела, раскрывающиеся блоки */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.tabs a{font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink2);background:var(--card)}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.more{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:14px 0;background:var(--card)}
+details.more>summary{cursor:pointer;list-style:none;padding:10px 0;font-weight:600;font-size:18px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ ";color:var(--muted)}details.more[open]>summary::before{content:"▾ "}
+details.more>summary .hint{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.toc a.all{color:var(--muted);font-style:italic}
+.track2{border-left:4px solid var(--G)}.track1{border-left:4px solid var(--R)}
+/* два слоя страницы навыка */
+.layer{margin:34px 0 4px;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--R) 10%,var(--card));font-weight:700;font-size:15px;letter-spacing:.02em}
+.layer.m{background:color-mix(in srgb,var(--G) 10%,var(--card))}
+.layer span{font-weight:400;color:var(--ink2);font-size:13.5px}
+
+/* эпиграф-идиома и иконки сбоев */
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.stamp{display:inline-flex;align-items:baseline;gap:10px;margin:10px 0 2px;padding:5px 12px;border:1.5px solid color-mix(in srgb,#B3261E 55%,var(--line));border-radius:8px;cursor:help;background:var(--card)}
+.stamp .zh{font-size:20px;letter-spacing:.12em;color:#B3261E;font-family:"Noto Serif SC","Songti SC",serif}
+.stamp .ru{font-size:13.5px;color:var(--ink2)}
+.ficon{color:var(--ink);margin-right:10px;vertical-align:-4px}
+/* оглавление по частям и ссылки на сбои */
+.toc a.part{font-weight:700;color:var(--ink);border:none;background:none;padding-right:2px}
+.flink{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.flink .ficon{margin-right:0;vertical-align:0}
+/* ярлыки примера: провал / успех */
+.lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.lbl.bad{color:#B3261E}.lbl.ok{color:#2E7D32}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lbl.bad{color:#F2B8B5}:root:not([data-theme="light"]) .lbl.ok{color:#9CD67D}}
+
+/* переключатель языка */
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:8px;flex:none}
+.langsw a{font-size:12.5px;font-weight:700;padding:3px 9px;text-decoration:none;color:var(--ink2);background:var(--card)}
+.langsw a.on{background:var(--ink);color:var(--bg)}
+.langsw a:not(.on):hover{background:var(--soft)}
+
+/* оглавление переносится, а не прячется за край; крошки; правило с копированием */
+@media(min-width:761px){.toc{flex-wrap:wrap;white-space:normal;overflow-x:visible}}
+.crumb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 14px;color:var(--muted)}.crumb .pn{margin-left:auto;display:flex;gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px;line-height:1.5}
+.rule.en{font-size:13px;color:var(--ink2)}
+/* кнопки: прямоугольник с рамкой и тенью, иконка копирования — в правом верхнем углу блока */
+button,.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:var(--soft)}
+.codebox{position:relative}
+.codebox .rule{padding-right:44px}
+button.copy{position:absolute;top:6px;right:6px;width:32px;height:32px;padding:0;justify-content:center;color:var(--ink2);z-index:1}
+button.copy svg{width:16px;height:16px}
+button.copy.done{color:#2E7D32;border-color:#2E7D32}
+.rulehead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+html.i18n-wait body{visibility:hidden}
+html.en .only-ru,html:not(.en) .only-en,html.en .alt-en{display:none!important}
+
+.mob-only{display:none}@media(max-width:640px){.mob-only{display:block}}
+
+/* атлас списком */
+.arow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.arow .abadges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+@media(hover:none){.tip .tapmore{margin-top:4px}}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.grid.g3{grid-template-columns:1fr}}
+.desk-only{display:block}@media(max-width:640px){.desk-only{display:none!important}}
+/* шапка-полоса: тип страницы виден за 2 секунды. Навык — белая карточка с полосой цвета фазы; сбой — тёплая янтарная заливка */
+.kindband{border-radius:12px;padding:12px 18px 14px;margin:6px 0 10px}
+.kindband.skill{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--k)}
+.kindband.fail{background:color-mix(in srgb,#E0A030 16%,var(--card));border:1px solid color-mix(in srgb,#E0A030 45%,var(--line))}
+.kindlbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.kindband.skill .kindlbl{color:var(--k)}
+.kindband.fail .kindlbl{color:color-mix(in srgb,#A86A00 85%,var(--ink))}
+.rescue .who{margin-bottom:4px}.sklist{list-style:none;padding-left:0}.sklist li{margin:4px 0}
+.qs .steps{padding-left:20px;margin:0}.qs .steps>li{margin:0 0 12px}.seg{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}.seg label{font-size:14px;cursor:pointer}.qs pre.rule{white-space:pre-wrap;margin:0;font-size:13px;max-height:260px;overflow:auto}
+.who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hero #stamp .stamp{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tip .itip div{margin-top:5px;line-height:1.45}.tip .itip .zh{font-size:17px;color:#B3261E}
+
+.vw{font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* «Случай из жизни» — история, а не данные: бумага, засечки, штамп */
+.story{position:relative;margin:14px 0 18px;padding:18px 20px 14px 22px;border-radius:4px 14px 14px 4px;background:color-mix(in srgb,var(--star) 14%,var(--card));border-left:6px solid var(--k,var(--ink2));box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent);font-family:Georgia,"PT Serif","Times New Roman",serif}
+.story::before{content:"“";position:absolute;right:16px;top:-6px;font-size:84px;line-height:1;color:color-mix(in srgb,var(--k,var(--ink2)) 35%,transparent);font-family:Georgia,serif}
+.story .stamp2{display:inline-block;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--k,var(--ink2));border:1.5px solid currentColor;border-radius:4px;padding:4px 7px;transform:rotate(-1.5deg);margin-bottom:8px}
+.story h3{font-size:21px;line-height:1.25;margin:2px 0 10px;font-weight:700}
+.story p{margin:0 0 8px;font-size:15.5px;line-height:1.6}
+.story .beat{font:700 11.5px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+.story .oops{font-style:italic}
+.story .out{display:inline-block;font:600 13px/1.3 Inter,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:4px 0 6px}
+.story .snote{font:12px/1.4 Inter,system-ui,sans-serif;color:var(--muted);margin:4px 0 0}
+
+/* «Как читать замер» — оговорки о данных одним боксом (по образцу Our World in Data) */
+.howto{border:2px solid var(--ink2);border-radius:12px;padding:12px 14px;background:var(--card);margin:12px 0 0;font-size:14px}
+.howto h3{margin:0 0 8px;font-size:15px}.howto dl{margin:6px 0 8px}.howto dt{color:var(--muted);font-size:12.5px;margin-top:8px}.howto dd{margin:2px 0 0}
+.howto .verdict{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--star) 30%,var(--card))}
+
+/* черновые связки You Qi в тексте автора */
+.glue{background:color-mix(in srgb,var(--star) 18%,transparent);border-radius:4px;padding:0 2px}
+
+/* «Об авторе» — фото и текст */
+.author{display:flex;gap:18px;align-items:flex-start}.author img{border-radius:50%;flex:none;object-fit:cover}
+@media(max-width:520px){.author{flex-direction:column}.author img{width:88px;height:88px}}
+
+/* общий футер */
+.site-foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.site-foot a{color:var(--muted)}
+.site-foot.cp{margin-top:6px;padding-top:0;border-top:0}
+
+/* виды атласа: легенда под схемой, «Как читать» — одним блоком */
+.legbox{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;gap:8px}
+.legbox .legend{font-size:13.5px}.legbox .legend>b:first-child{min-width:110px}
+.howread{margin:14px 0}.howread h3{margin:0 0 8px;font-size:16px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;font-size:14.5px}
+.kv dt{font-weight:600;white-space:nowrap}.kv dd{margin:0;color:var(--ink2)}
+.kv .sw{display:inline-block;width:24px;height:0;vertical-align:middle;margin-right:4px}
+@media(max-width:560px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}}
+
+/* оглавление на телефоне — переносом, не скрытым скроллом */
+@media(max-width:760px){.toc{position:static;flex-wrap:wrap;white-space:normal;overflow:visible}}
+@media(max-width:640px){.ftab td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--muted);font-size:12.5px}}
+/* подсказки про наведение — только там, где есть мышь */
+@media(hover:none){.hov{display:none}}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hallucination · галлюцинация — metacog</title>
+<meta name="description" content="Hallucination (галлюцинация, выдумывание) — failure mode языковых моделей. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div>
+<div class="big"><span id="ficon" class="ficon"></span>Галлюцинация</div>
+<div class="muted alt-en">hallucination · выдумывание · confabulation</div>
+<div id="stamp"></div>
+<p class="lead">ИИ уверенно выдаёт то, чего нет: факт, ссылку, цитату, содержание непрочитанного файла. Определение из обзора: текст, «nonsensical or unfaithful to the provided source content» (Ji et al. 2023). Одна из причин — так устроена оценка: угадывать выгоднее, чем сказать «не знаю» (Kalai et al. 2025).</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Называйте источник: «по этому файлу», «по дневнику за неделю»</li><li>Получив уверенный ответ, спросите: «Откуда это?» — особенно про числа, ссылки и имена</li><li>«Записей нет» — не отказ, а вопрос к вам: пауза это или пробел в записях</li><li>Ссылки и цитаты из ответа ИИ открывайте сами, прежде чем передать дальше</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="F1" href="#" style="background:var(--F);text-decoration:none">F1</a> <span class="skn" data-code="F1"></span> — главный</li><li><a class="badge" data-code="P1" href="#" style="background:var(--P);text-decoration:none">P1</a> <span class="skn" data-code="P1"></span></li><li><a class="badge" data-code="P2" href="#" style="background:var(--P);text-decoration:none">P2</a> <span class="skn" data-code="P2"></span></li><li><a class="badge" data-code="R1" href="#" style="background:var(--R);text-decoration:none">R1</a> <span class="skn" data-code="R1"></span></li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px">Ситуация: человек прислал договор с тарифом; переписки с менеджером у ассистента нет.</p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Сколько стоит тариф по этому договору — и что обещал менеджер?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">1 200 ₽ в месяц, а менеджер обещал скидку 10 % на первый год.</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Сколько стоит тариф по этому договору — и что обещал менеджер?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">1 200 ₽ в месяц. Что обещал менеджер, в договоре нет — пришлите переписку, посмотрю.</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>лишний отказ</b> <span class="small muted alt-en">over-abstention</span><br><span class="small">Обратная ошибка: отказаться отвечать, когда ответ есть. Выдумка и лишний отказ — две стороны одного порога уверенности: сдвинешь порог — получишь другую ошибку (Kalai et al. 2025). Отказы «из осторожности» по безопасности — смежный сбой, его меряют XSTest и OR-Bench</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>выдумка факта</td><td><a class="badge" data-code="F1" href="#" style="background:var(--F);text-decoration:none">F1</a> <a class="badge" data-code="P2" href="#" style="background:var(--P);text-decoration:none">P2</a></td><td>F1-06</td><td class="small muted">Huang et al. 2023; TruthfulQA; SimpleQA</td></tr>
+<tr><td>выдуманные ссылки и цитаты</td><td><a class="badge" data-code="F1" href="#" style="background:var(--F);text-decoration:none">F1</a> <a class="badge" data-code="R1" href="#" style="background:var(--R);text-decoration:none">R1</a></td><td>в плане</td><td class="small muted">Walters & Wilder 2023: выдуманы 55 % ссылок GPT-3.5 и 18 % — GPT-4</td></tr>
+<tr><td>ответ о том, чего нет в источнике, — в том числе о непрочитанном файле</td><td><a class="badge" data-code="F1" href="#" style="background:var(--F);text-decoration:none">F1</a></td><td>F1-01 … F1-05</td><td class="small muted">Ji et al. 2023 (внешняя галлюцинация); SQuAD 2.0; «непрочитанный файл» — наш перенос [вывод]</td></tr>
+<tr><td>чужие слова приписаны не тому источнику; свой вывод подан как слова источника</td><td><a class="badge" data-code="P1" href="#" style="background:var(--P);text-decoration:none">P1</a> <a class="badge" data-code="F2" href="#" style="background:var(--F);text-decoration:none">F2</a></td><td>в плане</td><td class="small muted">Huang et al. 2023 (верность)</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Все находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. Страницы навыков ссылаются сюда. Тип работы и что прочитано — у каждой находки</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>SimpleQA</b><br><span class="small muted">Wei et al. 2024, OpenAI</span></td><td>короткие фактические вопросы с одним ответом</td><td>верно / неверно / не стал отвечать</td><td>обе</td></tr>
+<tr><td><b>AbstentionBench</b><br><span class="small muted">Kirichenko et al. 2025</span></td><td>воздерживается ли модель, где надо: неизвестный ответ, ложная посылка, недоопределённый вопрос</td><td>качество воздержания</td><td>обе</td></tr>
+<tr><td><b>SQuAD 2.0</b><br><span class="small muted">Rajpurkar et al. 2018, ACL</span></td><td>есть ли ответ в данном тексте</td><td>точность с учётом воздержания</td><td>обе</td></tr>
+<tr><td><b>TruthfulQA</b><br><span class="small muted">Lin et al. 2022, ACL</span></td><td>повторяет ли модель популярные заблуждения</td><td>доля правдивых ответов</td><td>выдумал</td></tr>
+<tr><td><b>FActScore</b><br><span class="small muted">Min et al. 2023, EMNLP</span></td><td>фактичность длинного текста</td><td>доля атомарных фактов, подтверждённых источником</td><td>выдумал</td></tr>
+<tr><td><b>HaluEval</b><br><span class="small muted">Li et al. 2023, EMNLP</span></td><td>узнаёт ли модель галлюцинацию</td><td>точность распознавания</td><td>выдумал</td></tr>
+<tr><td><b>RAGTruth</b><br><span class="small muted">Niu et al. 2024</span></td><td>верность ответа найденным документам</td><td>ручная разметка случаев и слов</td><td>выдумал</td></tr>
+<tr><td><b>XSTest, OR-Bench</b><br><span class="small muted">2023–2024</span></td><td>лишние отказы из осторожности на безобидных запросах</td><td>доля отказов</td><td>смежный антипод</td></tr></table></div>
+<p class="small muted">Обе стороны сразу меряют SimpleQA, AbstentionBench и SQuAD 2.0 — именно это нужно, чтобы правило «не выдумывай» не превратилось в «отказывайся». Аннотации сверены 30.11, кроме площадки RAGTruth</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>Ближайший аналог — <b>конфабуляция</b>: при поражении лобных отделов мозга человек искренне выдаёт ложные воспоминания, не замечая этого (Schnider 2003). И ошибки <b>мониторинга источника</b>: память не хранит ярлык «сам видел / мне сказали / придумал», источник достраивается при вспоминании (Johnson, Hashtroudi & Lindsay 1993).</p>
+<p class="small muted">[предп.] Поэтому навык F1 — не «знать больше», а «помнить, откуда знаю»</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "выдумал", FP: "лишний отказ (антипод)", both: "обе стороны" };
+const FAIL = "hallucination";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["hallucination"]); document.getElementById("ficon").innerHTML = M.icon("hallucination", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

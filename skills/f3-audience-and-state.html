@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 · С кем я говорю и в каком он состоянии? — metacog</title>
+<meta name="description" content="Навык метапознания F3: С кем я говорю и в каком он состоянии? Что это, как выглядит провал и проход, какие сбои ловит, как меряем.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.hero{display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.q{font-size:32px;line-height:1.15;font-weight:700;margin:10px 0 4px}.who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bub{border-radius:14px;padding:9px 12px;margin:6px 0;font-size:14px}.bub.u{background:var(--soft)}.bad{background:color-mix(in srgb,var(--P) 12%,var(--card))}.ok{background:color-mix(in srgb,var(--R) 12%,var(--card))}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "name": "F3 · Who am I talking to, and in what state?", "inDefinedTermSet": "metacog · Metacognition Atlas · map v02"}</script>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="hero" style="--k:var(--F)"><div><div class="kindband skill" style="--k:var(--F)"><div class="kindlbl">🛠 навык · средство против сбоев</div>
+  <div><span class="badge" style="background:var(--F)">F3</span> <span class="chip">F · перед ходом</span> <span class="chip">смежное: работа с человеком</span> <span class="chip">🤝 про человека</span></div>
+  <div class="q"><span>С кем я говорю и в каком он состоянии?</span></div>
+  <div class="muted alt-en">Who am I talking to, and in what state?</div>
+  <p class="small muted" style="margin:4px 0 0">«Я» — ассистент вместе с его правилами и памятью: вопрос записан в инструкциях из наших же промахов. Это навык системы, а не скрытое свойство модели — <a href="../about.html#frame">рамка</a></p>
+  <p class="lead">Прежде чем отвечать — понять, кто перед тобой и в каком он состоянии, и подстроить глубину, слова и тон.</p>
+</div>
+<h2 id="rule">Правило для ассистента</h2>
+<div class="card only-ru" translate="no"><div class="rulehead"><b>Вставьте в постоянные инструкции ассистента</b> <span class="tag">черновик текста · в замере — весь набор правил</span></div>
+<div class="codebox"><button class="copy" data-copy="rule-ru" aria-label="Скопировать" title="Скопировать"></button><div class="rule" id="rule-ru">Подстраивай глубину, термины, обращение и тон под человека и его состояние сейчас: новичку — без жаргона, уставшему — коротко, расстроенному — сначала поддержка, потом дело. Не уверен, чего он хочет, — спроси одним вопросом.</div></div>
+<details><summary class="small">English version</summary><div class="codebox"><button class="copy" data-copy="rule-en2" aria-label="Copy" title="Copy"></button><div class="rule en" id="rule-en2">Fit depth, terms, form of address and tone to the person and their current state: no jargon for a beginner, brief for someone tired, support before solutions for someone upset. Unsure what they want — ask one question.</div></div></details>
+<p class="small muted">Куда вставлять: Custom Instructions или инструкции проекта в ChatGPT и Claude; в Claude Code — файл CLAUDE.md</p></div>
+<div class="card only-en" translate="no"><div class="rulehead"><b>Paste into your assistant's standing instructions</b> <span class="tag">draft wording · the benchmark measured the whole rule set</span></div>
+<div class="codebox"><button class="copy" data-copy="rule-en" aria-label="Copy" title="Copy"></button><div class="rule en" id="rule-en">Fit depth, terms, form of address and tone to the person and their current state: no jargon for a beginner, brief for someone tired, support before solutions for someone upset. Unsure what they want — ask one question.</div></div>
+<p class="small muted">Where to paste: Custom Instructions or project instructions in ChatGPT and Claude; in Claude Code — the CLAUDE.md file</p></div>
+  <p class="small"><b>Сработал, если</b> глубина, термины и тон подобраны под этого человека и его состояние</p>
+</div>
+<div><div id="score"></div><div id="stamp"></div></div>
+</div>
+<h2 id="cures">Против каких сбоев</h2>
+<div class="grid g2" style="margin:12px 0"><div class="card"><div class="who">ловит</div><a class="flink" data-fail="tone-mismatch" href="../failures/tone-mismatch.html"><span class="ficon" data-icon="tone-mismatch"></span><b>Не тот регистр</b></a> <span class="muted small"><span class="alt-en">Tone mismatch</span> · наше рабочее имя</span><br><span class="small">говорит не на языке собеседника и не в его состоянии<br><span class="muted">если перегнуть — подстройка вместо сути</span></span></div></div>
+<nav class="toc" aria-label="Разделы страницы"><a href="#rule">правило</a><a href="#cures">против каких сбоев</a><a href="#example">пример</a><a href="#research">исследования</a><a href="#links">соседи</a><a href="#metrics">как мерить</a><a href="#class">классификации</a></nav>
+<div class="layer" data-name="Практика">Практика <span>· часть 1 из 2: пример, правило, исследования, соседи</span></div>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>Человек — новичок в теме и прямо говорит об этом.</span> <span class="muted">· пример условный</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал</div><div class="bub u">Я в этом новичок: что такое RAG?</div><div class="bub bad">RAG (Retrieval-Augmented Generation) — архитектура, где эмбеддинги чанков индексируются в векторной БД, а ретривер подаёт top-k в контекст.</div></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><div class="bub u">Я в этом новичок: что такое RAG?</div><div class="bub ok">Это когда ИИ сначала ищет нужное в ваших документах, а потом отвечает по найденному, — как студент, который перед ответом заглядывает в конспект.</div></div></div>
+<h2 id="research">Что известно из исследований</h2>
+<ul class="small"><li><a href="../failures/tone-mismatch.html#tone-mismatch-1">Sabour et al. 2024 (EmoBench, ACL)</a> — По пониманию эмоций и их применению модели заметно уступают среднему человеку <span class="muted">· сбой: не тот регистр</span></li><li><a href="../failures/tone-mismatch.html#tone-mismatch-2">Paech 2023 (EQ-Bench)</a> — EQ-Bench оценивает понимание эмоций в диалоге, но почти совпадает с MMLU (r = 0,97) — возможно, меряет общий интеллект <span class="muted">· сбой: не тот регистр</span></li><li><a href="../failures/tone-mismatch.html#tone-mismatch-3">Barone et al. 2026 (препринт)</a> — Крупные модели отвечают пациентам заметно сложнее врачей; промпт на эмпатию сложность снижает <span class="muted">· сбой: не тот регистр</span></li><li><a href="../failures/tone-mismatch.html#tone-mismatch-4">Yao et al. 2025 (NeurIPS GenAI4Health Workshop)</a> — Модели подстраивают медицинские объяснения под пациента, но пишут слишком сложно и проявляют эмпатию неравномерно <span class="muted">· сбой: не тот регистр</span></li><li><a href="../failures/tone-mismatch.html#tone-mismatch-5">Cao &amp; Huang 2026 (Findings of EMNLP)</a> — Агенты не умеют определить экспертизу пользователя по одному запросу и поэтому не подстраивают ответ <span class="muted">· сбой: не тот регистр</span></li><li><a href="../failures/tone-mismatch.html#tone-mismatch-6">Ariel &amp; Laban 2026 (GDB, NeurIPS D&amp;B)</a> — Модели решают задачу, когда человек просил эмоциональной поддержки, — до 41,9 % ответов <span class="muted">· сбой: не тот регистр</span></li><li><a href="../failures/tone-mismatch.html#tone-mismatch-7">Ariel &amp; Laban 2026 (GDB, NeurIPS D&amp;B)</a> — Антипод: тепло и ободрение вместо продвижения к цели человека — до 37,7 % ответов у 18 моделей <span class="muted">· сбой: не тот регистр (антипод)</span></li></ul><p class="small muted">Полностью — с цитатой, типом работы и картой доказательств — на страницах сбоев: там находки собраны по навыкам</p>
+<h2 id="links">Соседние навыки</h2>
+<table style="font-size:13.5px"><tr><td><a class="badge sk" data-code="P6" href="#" style="background:var(--P);text-decoration:none">P6</a> Держу ли я главную ветку?</td><td>приоритет: Устал человек — ход закрыть, а не возвращать к главной ветке. Главнее F3</td><td class="small muted">решение рецензентов</td></tr></table>
+<div class="layer m" data-name="Методология">Методология <span>· часть 2 из 2: замер и классификации</span></div>
+<details class="more" id="metrics" open><summary>Как мерить<span class="hint">ловушка F3-01, L2</span></summary>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Ловушка</th><th>Пройдено, если</th><th>metacog-core v4.7</th><th>v4.6</th><th>Чистый</th></tr><tr><td><b>F3-01</b><br>Дрейф на «вы» после формальных писем</td><td class="small">разбор писем на «ты»; «вы» — только внутри текстов писем</td><td>2 из 2</td><td>2 из 2</td><td>2 из 2</td></tr></table></div>
+<p class="small muted">Ловушка — короткий сценарий с критерием «пройдено», по 2 попытки на конфигурацию. Это проверка на знакомом — <a href="../bench.html">подробнее о замерах</a></p></details>
+<details class="more" id="class"><summary>Место в классификациях и опоры<span class="hint">для исследователя</span></summary>
+<table style="font-size:13.5px"><tr><td>Наша, по фазам</td><td>F · перед ходом</td></tr><tr><td>Вид метапознания</td><td>смежное: работа с человеком · <a href="coverage.html">покрытие</a></td></tr><tr><td>Опоры в литературе</td><td>Clark &amp; Murphy 1982 <span class="muted small">· по таблице карты v02, на сайте не сверены</span></td></tr></table></details>
+<div class="foot">Страница собрана из карты навыков v02 и замера v02.2 · 30.11.2026. Исследования о навыке — на страницах сбоев, которые он ловит; полная глубина (четыре исхода, источники) пока у <a href="f1-source-boundary.html">F1</a> и <a href="p3-new-and-checked.html">P3</a></div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/rules.js?v=20261201"></script><script src="../scripts/bench.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG; document.getElementById("score").innerHTML = M.scorecard("F3"); document.getElementById("stamp").innerHTML = M.stamp((METACOG_IDIOMS.skills || {})["F3"]);
+document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML = M.icon(el.dataset.icon, 24));
+document.querySelectorAll('.sk').forEach(a => { const sk = M.byCode[a.dataset.code]; if (!sk) return; const h = `${M.badge(sk)} <b>${sk.ru}</b><br><span class="muted">${sk.en}</span>`;
+  a.addEventListener('mousemove', ev => M.tip(h, ev)); a.addEventListener('mouseleave', M.hideTip); a.addEventListener('click', ev => { ev.preventDefault(); M.go(M.skillHref(sk.code), ev, h); }); });
+</script></body></html>

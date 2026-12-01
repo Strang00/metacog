@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сбои ИИ-ассистента — metacog</title>
+<meta name="description" content="Тринадцать типичных сбоев ИИ-ассистента: что это, обратная ошибка и какие навыки метапознания их ловят.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.ft td{vertical-align:top}.ft .ficon{vertical-align:-6px}
+@media(max-width:640px){.ft tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.ft td{display:block;border:none;padding:2px 0}.ft tr:has(th){display:none}}</style></head>
+<body data-tabs="fails"><div class="wrap">
+<div class="top"></div>
+<h1>Сбои ИИ-ассистента</h1>
+<p class="lead">Как ИИ ошибается в работе с человеком — и какие навыки это ловят. У каждого сбоя есть обратная ошибка — антипод: перегнёшь лечение, получишь её. Наведите на сбой или код навыка — подсказка, клик — страница.</p>
+<p class="small"><b>Как читать.</b> <i>Курсив</i> — наше рабочее имя, не термин литературы. Код навыка (F1, P3…) — вопрос, который ассистент задаёт себе; цвет — фаза работы: F до хода, P во время, R после, G между циклами. «Связь» — откуда мы знаем, что навык ловит сбой: <b>записана в карте</b> навыков или <b>наш вывод</b> по смыслу, пока не проверен.</p>
+<div style="overflow-x:auto"><table class="ft" id="ft" style="font-size:14px"><tr><th>Сбой</th><th>Что это</th><th>Антипод</th><th>Ловят навыки</th><th>Связь</th></tr></table></div>
+<p class="small">Тот же смысл картой — <a href="map.html">связи</a> и <a href="rings.html">кольца</a></p>
+<div class="foot">Данные: карта навыков v02, список сбоев от 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG, T = document.getElementById("ft");
+M.failures.forEach(f => T.insertAdjacentHTML("beforeend", `<tr><td>${M.failLink(f.slug, 24)}<span class="alt-en"><br><span class="small muted">${f.en}</span></span></td><td class="small">${f.def}</td><td class="small">${f.anti}</td><td>${f.skills.map(M.skLink).join(" ")}</td><td class="small muted">${f.basis === "fact" ? "записана в карте" : "наш вывод"}</td></tr>`));
+</script></body></html>

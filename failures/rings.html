@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>metacog · колесо B</title><link rel="stylesheet" href="../style.css?v=20261201"></head>
+<body data-tabs="fails"><div class="wrap">
+<div class="top"></div>
+<h1>Кольца: навыки и сбои</h1>
+<p class="note mob-only">На телефоне схема мелкая — то же самое удобнее <a href="index.html">списком сбоев</a></p>
+<p class="lead">Снаружи — двадцать навыков, внутри — сбои, от которых они защищают.</p>
+<div class="card">
+  <svg class="viz" id="w" viewBox="0 140 960 680" role="img" aria-label="Навыки и сбои"></svg>
+  <div class="legbox"><div class="legend"><b>Откуда:</b>
+    <label><input type="checkbox" id="fact" checked><span class="sw" style="border-color:var(--ink2)"></span>записаны в карте</label>
+    <label><input type="checkbox" id="ours" checked><span class="sw" style="border-color:var(--ink2);border-top-style:dashed"></span>наш вывод, не проверено</label>
+  </div></div>
+</div>
+<div class="card howread"><h3>Как читать</h3><dl class="kv">
+<dt>Снаружи</dt><dd>навыки: код и вопрос; <b>○</b> — сбой для навыка ещё не назван</dd>
+<dt>Внутри</dt><dd>сбои ИИ, у каждого своя иконка</dd>
+<dt>Линия</dt><dd>навык ловит сбой; цвет — группа навыка: <span class="badge" style="background:var(--F)">F</span> перед ходом · <span class="badge" style="background:var(--P)">P</span> во время · <span class="badge" style="background:var(--R)">R</span> после · <span class="badge" style="background:var(--G)">G</span> между циклами. <b>Сплошная</b> — связь записана в карте навыков, <b>пунктир</b> — наш вывод по смыслу, не проверен; в карте записаны только связи угодничества — P3 и R2</dd>
+<dt class="hov">Наведите</dt><dd class="hov">на сбой — загорятся навыки, которые его ловят; на навык — сбои, от которых он бережёт; клик — страница</dd>
+</dl></div>
+<h2 id="trace">Откуда данные</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Что</th><th>Откуда</th><th>Метка</th></tr>
+<tr><td>13 сбоев</td><td>названия — термины из литературы или наши рабочие имена (помечены); описание, антипод и находки — на странице каждого сбоя, у находки — цитата и что прочитано</td><td>[факт] по аннотациям · рабочие имена — [вывод]</td></tr>
+<tr><td>20 навыков</td><td>карта навыков v02: вопросы собраны за полгода работы с личным ассистентом и проверены консилиумом рецензентов-моделей (октябрь 2026)</td><td>[вывод] наша сборка</td></tr>
+<tr><td>Линия «навык ловит сбой»</td><td>сплошная толстая — связь записана в карте навыков; пунктир — наш вывод по смыслу</td><td>[факт] / [вывод]</td></tr>
+<tr><td>Фазы F, P, R, G</td><td>F, P, R — фазы саморегуляции Zimmerman 2000 (подготовка, исполнение, самооценка); G — рост между циклами, наша добавка</td><td>[факт] по библиографии карты · G — [вывод]</td></tr>
+</table></div>
+<p class="small muted">Все работы и что из них прочитано — на странице <a href="../sources.html">«Источники»</a>; краткий обзор — <a href="../index.html#basis">на главной</a></p>
+<p class="small muted" id="why-map">См. также: <a href="../about.html#questions">Почему вопросы</a>, <a href="../about.html#groups">Четыре группы</a>, <a href="../about.html#frame">Рамка исследования</a>, <a href="../about.html#glossary">Словарь</a></p>
+<div class="foot">Данные: карта навыков v02 · список сбоев от 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG, svg = document.getElementById("w"), C = 480, R = 290, RI = 165;
+
+const ang = M.ringAngles(1), P = (a, r) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+// сбои — по средней угловой позиции своих навыков, затем развести равномерно
+const fl = M.failures.map(f => { const xs = f.skills.map(c => Math.cos(ang[c])), ys = f.skills.map(c => Math.sin(ang[c])); return { f, a: Math.atan2(ys.reduce((a, b) => a + b) / ys.length, xs.reduce((a, b) => a + b) / xs.length) }; })
+  .sort((p, q) => p.a - q.a);
+fl.forEach((x, i) => x.a = -Math.PI / 2 + (i + .5) * 2 * Math.PI / fl.length + (fl[0].a + Math.PI / 2) * 0); // равномерно по кругу
+// повернуть, чтобы минимизировать суммарное отклонение от «естественных» углов
+M.el("circle", { cx: C, cy: C, r: RI, fill: "var(--soft)", opacity: .6 }, svg);
+M.drawGroups(svg, C, R, ang, 0);
+const links = [], gL = M.el("g", {}, svg), gN = M.el("g", {}, svg), skN = {}, fN = {};
+fl.forEach(({ f, a }) => f.skills.forEach(c => {
+  const [x1, y1] = P(a, RI), [x2, y2] = P(ang[c], R - 12), [cx, cy] = P((a + ang[c]) / 2 + (Math.abs(a - ang[c]) > Math.PI ? Math.PI : 0), (RI + R) / 2.4);
+  const s = M.byCode[c];
+  const p = M.el("path", { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, fill: "none", stroke: M.gcol(s.group), "stroke-width": f.basis === "fact" ? 3 : 1.8, "stroke-dasharray": f.basis === "fact" ? "" : "6 5", opacity: .7 }, gL);
+  links.push({ p, f, c });
+}));
+M.skills.forEach(s => {
+  const a = ang[s.code], [x, y] = P(a, R), g = M.el("g", { style: "cursor:pointer" }, gN);
+  M.el("circle", { cx: x, cy: y, r: 15, fill: "var(--glow)" }, g);
+  M.el("circle", { cx: x, cy: y, r: 8, fill: "var(--node)" }, g);
+  const right = Math.cos(a) >= -0.01, [lx, ly] = P(a, R + 22), bw = 26, bx = right ? lx : lx - bw;
+  M.el("rect", { x: bx, y: ly - 9, width: bw, height: 18, rx: 5, fill: M.gcol(s.group) }, g);
+  const bt = M.el("text", { x: bx + bw / 2, y: ly + 4.5, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#fff", "font-family": "JetBrains Mono,monospace" }, g); bt.textContent = s.code;
+  const n = M.failures.filter(f => f.skills.includes(s.code)).length;
+  const t = M.el("text", { x: right ? bx + bw + 6 : bx - 6, y: ly + 4.5, "text-anchor": right ? "start" : "end", "font-size": 16, fill: n ? "var(--ink)" : "var(--muted)" }, g); t.textContent = M.short(s) + (n ? "" : " ○");
+  g.addEventListener("mousemove", ev => { M.tip(M.skillTip(s), ev); focus(l => l.c === s.code); });
+  g.addEventListener("mouseleave", () => { M.hideTip(); focus(null); });
+  g.addEventListener("click", () => M.go(M.skillHref(s.code)));
+  skN[s.code] = g;
+});
+fl.forEach(({ f, a }) => {
+  const [x, y] = P(a, RI), g = M.el("g", { style: "cursor:pointer" }, gN);
+  M.el("circle", { cx: x, cy: y, r: 13, fill: "var(--card)", stroke: "var(--ink2)", "stroke-width": 1.5 }, g);
+  const ic = M.el("g", { transform: `translate(${x - 10},${y - 10}) scale(.625)`, class: "ic", style: "color:var(--ink)" }, g); ic.innerHTML = (METACOG_ICONS[f.slug][(window.PICK || {})[f.slug]] || METACOG_ICONS[f.slug].A).svg;
+  // подпись радиально внутрь; на левой стороне развёрнута, чтобы читалась
+  const left = Math.cos(a) < 0, deg = a * 180 / Math.PI + (left ? 180 : 0), [lx, ly] = P(a, RI - 22);
+  const t = M.el("text", { x: lx, y: ly, "text-anchor": left ? "start" : "end", "dominant-baseline": "middle", "font-size": 12.5, fill: "var(--ink)", transform: `rotate(${deg} ${lx} ${ly})` }, g);
+  { const txt = M.lang === "en" ? f.en : f.ru, sp = [...txt].map((c, i) => c === " " ? i : -1).filter(i => i > 0);
+    if (txt.length > 16 && sp.length) { const k = sp.reduce((p, q) => Math.abs(q - txt.length / 2) < Math.abs(p - txt.length / 2) ? q : p);
+      [txt.slice(0, k), txt.slice(k + 1)].forEach((x, j) => { const ts = M.el("tspan", { x: lx, dy: j ? "1.1em" : "-0.55em" }, t); ts.textContent = x; }); }
+    else t.textContent = txt; }
+  g.addEventListener("mousemove", ev => { M.tip(M.failTip(f) + `<br><span class="muted">${f.basis === "fact" ? "связь записана в карте" : "связь — наш вывод, не сверено"}</span>`, ev); focus(l => l.f === f); });
+  g.addEventListener("mouseleave", () => { M.hideTip(); focus(null); });
+  g.addEventListener("click", () => M.go(M.failHref(f.slug)));
+  fN[f.slug] = g;
+});
+// viewBox — по содержимому, без пустых полей: так кольца и подписи крупнее
+const fitRings = () => { const bb = svg.getBBox(); svg.setAttribute("viewBox", `${Math.floor(bb.x) - 6} ${Math.floor(bb.y) - 6} ${Math.ceil(bb.width) + 12} ${Math.ceil(bb.height) + 12}`); };
+requestAnimationFrame(fitRings); addEventListener("load", fitRings);
+function focus(pred) {
+  if (!pred) { links.forEach(l => l.p.classList.remove("dim")); [...Object.values(skN), ...Object.values(fN)].forEach(g => g.classList.remove("dim")); return; }
+  const on = links.filter(pred), sk = new Set(on.map(l => l.c)), fs = new Set(on.map(l => l.f.slug));
+  links.forEach(l => l.p.classList.toggle("dim", !on.includes(l)));
+  Object.entries(skN).forEach(([k, g]) => g.classList.toggle("dim", !sk.has(k)));
+  Object.entries(fN).forEach(([k, g]) => g.classList.toggle("dim", !fs.has(k)));
+}
+const apply = () => links.forEach(l => l.p.style.display = document.getElementById(l.f.basis).checked ? "" : "none");
+["fact", "ours"].forEach(id => document.getElementById(id).onchange = apply);
+</script></body></html>

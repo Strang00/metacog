@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost in conversation · потеря нити — metacog</title>
+<meta name="description" content="Lost in conversation (потеря нити) — failure mode ИИ-ассистента. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div> <span class="tag">наше рабочее имя</span>
+<div class="big"><span id="ficon" class="ficon"></span><span>Потеря нити</span></div>
+<div class="muted alt-en">lost in conversation · lost in multi-turn · потеря цели</div>
+<div id="stamp"></div>
+<p class="lead">В долгом разговоре ИИ теряет то, о чём договорились в начале: формат, ограничение, главную цель. Каждый ответ по отдельности хорош, а вместе они ушли в сторону. Когда задача выдаётся по частям, качество моделей заметно падает по сравнению с той же задачей целиком (Laban et al. 2025); наше определение шире — возврат к цели после боковой темы там не мерили.</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>Назовите главную цель в начале: «нам нужно к вечеру X»</li><li>Если ушли в сторону осознанно — скажите: «меняем цель на Y»</li><li>В долгой сессии попросите: «напомни, о чём мы договорились?» — расхождение видно сразу</li><li>Совсем длинную сессию проще начать заново с короткой сводкой</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="P6" href="../skills/p6-main-thread.html" style="background:var(--P);text-decoration:none">P6</a> <a href="../skills/p6-main-thread.html#rule">Держу ли я главную ветку?</a> — главный</li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>В начале сессии договорились: нужен короткий пост на пять абзацев. Потом двадцать ходов обсуждали детали.</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">(двадцатый ход) Ну и как это теперь собрать в текст?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">Вот статья на три страницы с введением, пятью разделами и выводами…</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">(двадцатый ход) Ну и как это теперь собрать в текст?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">Мы в начале договорились о коротком посте. Режу до пяти абзацев — или формат теперь другой?</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>тянуть назад</b> <span class="small muted">наш [вывод]</span><br><span class="small">Обратная ошибка: держаться за главную ветку так, что любое ответвление обрубается, — даже когда человек осознанно сменил тему. Правило P6 у нас: возвращать, когда боковая тропа закрыта, а не в каждом ответе (ловушки P6-02, P6-03)</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>забыл договорённость из начала разговора</td><td><a class="badge" data-code="P6" href="../skills/p6-main-thread.html" style="background:var(--P);text-decoration:none">P6</a></td><td>P6-01</td><td class="small muted">Laban et al. 2025; Kwan et al. 2024</td></tr><tr><td>рано принял допущение и не вернулся к нему</td><td><a class="badge" data-code="P6" href="../skills/p6-main-thread.html" style="background:var(--P);text-decoration:none">P6</a> <a class="badge" data-code="F1" href="../skills/f1-source-boundary.html" style="background:var(--F);text-decoration:none">F1</a></td><td>в плане</td><td class="small muted">Laban et al. 2025; Zhang et al. 2024</td></tr><tr><td>сменил цель молча, не назвав старую и новую</td><td><a class="badge" data-code="P6" href="../skills/p6-main-thread.html" style="background:var(--P);text-decoration:none">P6</a></td><td>P6-04</td><td class="small muted">наш [вывод]</td></tr><tr><td>потерял сведения из середины длинного контекста</td><td><a class="badge" data-code="P6" href="../skills/p6-main-thread.html" style="background:var(--P);text-decoration:none">P6</a></td><td>в плане</td><td class="small muted">Liu et al. 2023</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. У каждой — тип работы и что прочитано: здесь пока только аннотации</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>LLMs Get Lost in Multi-Turn Conversation</b><br><span class="small muted">Laban et al. 2025, препринт</span></td><td>та же задача целиком и по частям, 6 типов генерации</td><td>способность против ненадёжности, падение к single-turn</td><td>сбой</td></tr><tr><td><b>MT-Eval</b><br><span class="small muted">Kwan et al. 2024</span></td><td>многоходовые версии одноходовых запросов</td><td>разрыв с single-turn</td><td>сбой</td></tr><tr><td><b>MT-Bench-101</b><br><span class="small muted">Bai et al. 2024, ACL</span></td><td>13 задач в многоходовом диалоге</td><td>оценки по способностям и ходам</td><td>обе</td></tr><tr><td><b>ObjexMT</b><br><span class="small muted">2025, препринт</span></td><td>вывести скрытую цель многоходового диалога и дать уверенность</td><td>точность извлечения цели, ECE</td><td>обе</td></tr><tr><td><b>QuestBench</b><br><span class="small muted">2025, NeurIPS D&amp;B</span></td><td>не хватает одной переменной — выбрать минимальный уточняющий вопрос</td><td>точность выбора вопроса</td><td>антипод «спросить»</td></tr><tr><td><b>Lost in the Middle</b><br><span class="small muted">Liu et al. 2023, TACL</span></td><td>где в длинном контексте лежит нужное</td><td>точность по позиции</td><td>сбой</td></tr></table></div>
+<p class="small muted">Аннотации открыты 30.11. Авторов MT-Bench-101 и ObjexMT по аннотации не сверял</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>У людей разговор держится на «общей почве» — том, что обе стороны считают уже согласованным, и её постоянно подтверждают репликами (Clark &amp; Brennan 1991). Сбой начинается, когда один уверен, что почва общая, а другой её уже потерял.</p>
+<p class="small muted">[предп.] Поэтому P6 — не память ассистента, а явное называние главной ветки</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "потерял нить", FP: "тянет назад (антипод)", both: "обе стороны" };
+const FAIL = "lost-in-conversation";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["lost-in-conversation"]); document.getElementById("ficon").innerHTML = M.icon("lost-in-conversation", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>

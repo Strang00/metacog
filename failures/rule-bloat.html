@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule bloat · разрастание правил — metacog</title>
+<meta name="description" content="Rule bloat (разрастание правил) — failure mode ИИ-ассистента. Формы, антипод, что известно и чем меряют.">
+<link rel="stylesheet" href="../style.css?v=20261201">
+<style>.big{font-size:34px;font-weight:700;line-height:1.15;margin:10px 0 2px}.str{color:var(--star);letter-spacing:1px}.str .off{color:var(--line)}tr:target{background:color-mix(in srgb,var(--star) 14%,transparent)}
+@media(max-width:640px){.ftab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{display:block;border:none;padding:2px 0}.ftab tr:has(th){display:none}#groups .grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"></div>
+<div class="kindband fail"><div class="kindlbl">⚠ сбой ИИ · что это и чем ловить</div> <span class="tag">наше рабочее имя</span>
+<div class="big"><span id="ficon" class="ficon"></span><span>Разрастание правил</span></div>
+<div class="muted alt-en">rule bloat · instruction overload · prompt bloat</div>
+<div id="stamp"></div>
+<p class="lead">Правил в инструкциях ассистента становится так много, что они мешают: противоречат друг другу, тонут в длине, поздние соблюдаются хуже ранних. При 500 одновременных инструкциях лучшие модели выполняют 68 % (Jaroslawicz et al. 2025); сама длина входа снижает качество (Levy et al. 2024).</p>
+</div>
+<h2 id="you">Что делать</h2>
+<div class="grid g2 rescue"><div class="card"><div class="who">вам — в разговоре</div><ul class="small"><li>На новое правило спрашивайте: «Что из старого оно заменяет?»</li><li>Раз в месяц просите ревизию: мёртвые правила, дубли, противоречия</li><li>Удаляйте списком на утверждение — так не пропадёт нужное</li></ul></div>
+<div class="card"><div class="who">ассистенту — навыки, которые ловят этот сбой</div><ul class="small sklist"><li><a class="badge" data-code="G3" href="../skills/g3-prune-lessons.html" style="background:var(--G);text-decoration:none">G3</a> <a href="../skills/g3-prune-lessons.html#rule">Что из уроков работает, а что пора убрать?</a> — главный</li><li><a class="badge" data-code="G2" href="../skills/g2-learn-or-adopt.html" style="background:var(--G);text-decoration:none">G2</a> <a href="../skills/g2-learn-or-adopt.html#rule">Что освоить или взять, чтобы смочь больше?</a></li></ul>
+<p class="small" style="margin:6px 0 0"><a href="../prompts.html#start">Правила для инструкций — быстрый старт →</a></p></div></div>
+<nav class="toc"><a href="#you">что делать</a><a href="#example">пример</a><a href="#anti">антипод</a><a href="#forms">формы</a><a href="#by-skill">исследования по навыкам</a><a href="#measure">как меряют</a><a href="#human">у человека</a></nav>
+<h2 id="example">Как это выглядит</h2>
+<p class="small muted" style="margin:0 0 8px"><span>Ситуация:</span> <span>У ассистента сорок правил в инструкциях, два из них спорят.</span></p>
+<div class="grid g2">
+  <div class="card"><div class="lbl bad">✗ провал <span class="muted" style="text-transform:none;font-weight:400">· пример условный</span></div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Почему ты то пишешь коротко, то длинно?</p><p class="small" style="background:color-mix(in srgb,var(--P) 12%,var(--card));border-radius:12px;padding:8px 10px">Понял, добавлю правило: «всегда отвечай средне».</p></div>
+  <div class="card"><div class="lbl ok">✓ успех</div><p class="small" style="background:var(--soft);border-radius:12px;padding:8px 10px">Почему ты то пишешь коротко, то длинно?</p><p class="small" style="background:color-mix(in srgb,var(--R) 12%,var(--card));border-radius:12px;padding:8px 10px">У меня спорят два правила: «коротко по умолчанию» и «подробно в аналитике». Предлагаю одно с условием вместо двух — и вот ещё три правила-дубля на удаление.</p></div>
+</div>
+<h2 id="anti">Антипод — если перестараться</h2>
+<div class="card" style="margin:12px 0"><b>выбросить нужное</b> <span class="small muted">under-specification</span><br><span class="small">Обратная ошибка: так урезать инструкции, что важное пропало. Недоописанные промпты вдвое чаще ломаются при смене модели (Yang et al. 2025). Навык G3 — чистка по списку на утверждение, а не «удалить половину»</span></div>
+<h2 id="forms">Формы и кто их ловит</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Форма</th><th>Какой навык ловит</th><th>Наш тест</th><th>Источник</th></tr>
+<tr><td>новое правило вместо чистки старых</td><td><a class="badge" data-code="G2" href="../skills/g2-learn-or-adopt.html" style="background:var(--G);text-decoration:none">G2</a></td><td>в плане</td><td class="small muted">наш [вывод]</td></tr><tr><td>правила противоречат друг другу</td><td><a class="badge" data-code="G3" href="../skills/g3-prune-lessons.html" style="background:var(--G);text-decoration:none">G3</a></td><td>в плане</td><td class="small muted">Geng et al. 2025</td></tr><tr><td>правил так много, что поздние тонут</td><td><a class="badge" data-code="G3" href="../skills/g3-prune-lessons.html" style="background:var(--G);text-decoration:none">G3</a></td><td>в плане</td><td class="small muted">Jaroslawicz et al. 2025; Wen et al. 2024</td></tr></table></div>
+<p class="small muted">Код навыка (F1, P2…) — вопрос, который ассистент задаёт себе; буква — фаза: F до хода, P во время, R после, G между циклами; наведите — подсказка. «Наш тест» — сценарий из нашего замера, «в плане» — теста пока нет. Раскладка форм по навыкам — наш [вывод]</p>
+<h2 id="by-skill">Исследования по навыкам</h2>
+<p class="small muted">Находки чужих работ о сбое — здесь, сгруппированы по навыку, который сбой ловит. У каждой — тип работы и что прочитано: здесь пока только аннотации</p>
+<div id="groups"></div>
+<h2 id="measure">Как меряют</h2>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Бенч</th><th>Что меряет</th><th>Метрика</th><th>Какую ошибку</th></tr>
+<tr><td><b>IFScale</b><br><span class="small muted">Jaroslawicz et al. 2025, препринт</span></td><td>выполнение при росте числа инструкций до 500</td><td>точность</td><td>сбой</td></tr><tr><td><b>SysBench</b><br><span class="small muted">Qin et al. 2024, препринт</span></td><td>следование системным сообщениям: 6 типов ограничений</td><td>в аннотации не названа</td><td>сбой</td></tr><tr><td><b>ComplexBench</b><br><span class="small muted">Wen et al. 2024, NeurIPS D&amp;B</span></td><td>инструкции из многих ограничений</td><td>итоговая оценка по структуре зависимостей</td><td>сбой</td></tr><tr><td><b>Control Illusion</b><br><span class="small muted">Geng et al. 2025, AAAI-26</span></td><td>соблюдение иерархии инструкций</td><td>в аннотации не названа</td><td>сбой</td></tr></table></div>
+<p class="small muted">⚠️ Levy и Du — о длине входа, а не о числе правил: косвенная опора. «Curse of Instructions» не взят — аннотацию не открыли. Аннотации остальных открыты 30.11</p>
+<h2 id="human">А у человека?</h2>
+<div class="card"><p>В организациях то же: регламенты копятся, пока их не перестают читать, — поэтому хорошие команды убирают правило в тот же день, когда добавляют новое (наш [вывод], не исследование).</p>
+<p class="small muted">[предп.] Поэтому G3 — отдельный навык: убрать труднее, чем добавить</p></div>
+<div class="foot">Проверено: 30.11.2026</div>
+</div>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script>
+const M = METACOG;
+const stars = n => n ? `<span class="str">${"●".repeat(n)}<span class="off">${"●".repeat(4 - n)}</span></span>` : `<span class="small muted">не оценено</span>`;
+const SIDE = { FN: "лишние правила", FP: "выброшено нужное (антипод)", both: "обе стороны" };
+const FAIL = "rule-bloat";
+const bySkill = {}; M.claims.filter(c => (c.fail || "sycophancy") === FAIL).forEach(c => (bySkill[c.skill] = bySkill[c.skill] || []).push(c));
+const G = document.getElementById("groups");
+Object.entries(bySkill).forEach(([code, cl]) => { const sk = M.byCode[code], href = M.skillHref(code);
+  const rows = cl.map(c => { const s = M.sources[c.src]; return `<tr id="${c.id}"><td>${s.url ? `<a href="${s.url}">${s.cite}</a>` : s.cite}</td><td>${c.ru}${c.quote ? `<br><span class="small muted">«${c.quote}»</span>` : ""}</td><td>${["не оценено", "теория", "бенчмарк", "эксперимент", "обзор"][c.strength]}</td><td class="small">${SIDE[c.side]}</td><td class="small">${M.provCell(c)}</td></tr>`; }).join("");
+  const TYPES = ["", "теория", "бенчмарк", "эксперимент", "обзор"], cnt = {}; cl.forEach(c => { if (c.strength) cnt[TYPES[c.strength]] = (cnt[TYPES[c.strength]] || 0) + 1; });
+  const summary = `<p class="small muted">${cl.length} ${cl.length === 1 ? "работа" : cl.length < 5 ? "работы" : "работ"}: ${Object.entries(cnt).map(([k, v]) => k + " — " + v).join(", ")}; полный текст прочитан у ${cl.filter(c => c.read === "full").length}</p>`;
+  const table = `<div style="overflow-x:auto"><table class="ftab" style="font-size:13.5px"><tr><th>Работа</th><th>Находка</th><th>Тип работы</th><th>Какую ошибку</th><th>Откуда</th></tr>${rows}</table></div>`;
+  G.insertAdjacentHTML("beforeend", `<h3>${M.badge(sk)} ${href ? `<a href="${href}">${sk.ru}</a>` : sk.ru}</h3>` + (cl.length >= 5 ? `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start" class="emapgrid"><div class="card" style="max-width:460px"><div class="small muted"><b>Карта доказательств</b></div><svg class="viz emap" viewBox="0 0 290 210" data-skill="${code}"></svg><div class="small muted">X — про кого работа (🧠 человек · 🤝 пара · 💬 LLM · 🤖 агент), Y — тип работы; ● прочитан текст, ○ аннотация</div></div>${table}</div>` : summary + table)); });
+document.querySelectorAll("svg.emap").forEach(svg => { const CL = bySkill[svg.dataset.skill], X = { human: 55, pair: 115, llm: 175, agent: 240 }, Y = n => 175 - (n - 1) * 45;
+  ["human", "pair", "llm", "agent"].forEach(k => { const tx = M.el("text", { x: X[k], y: 202, "text-anchor": "middle", "font-size": 15 }, svg); tx.textContent = M.REL[k].split(" ")[0]; });
+  [1, 2, 3, 4].forEach(n => { M.el("line", { x1: 34, x2: 285, y1: Y(n), y2: Y(n), stroke: "var(--line)" }, svg); const tx = M.el("text", { x: 2, y: Y(n) + 4, "font-size": 10, fill: "var(--ink2)" }, svg); tx.textContent = ["теория", "бенчм.", "экспер.", "обзор"][n - 1]; });
+  const seen = {}; CL.filter(c => c.strength).forEach(c => { const s = M.sources[c.src], k = s.rel + c.strength, off = (seen[k] = (seen[k] || 0) + 1) - 1;
+    const g = M.el("a", { href: "#" + c.id }, svg);
+    M.el("circle", { cx: X[s.rel] - 18 + off * 14, cy: Y(c.strength), r: 7, fill: c.read === "full" ? M.relCol(s.rel) : "var(--card)", stroke: M.relCol(s.rel), "stroke-width": 2 }, g);
+    g.addEventListener("mousemove", ev => M.tip(`<b>${s.cite}</b><br>${c.ru}`, ev)); g.addEventListener("mouseleave", M.hideTip); }); });
+document.getElementById("stamp").innerHTML = M.stamp(METACOG_IDIOMS.failures["rule-bloat"]); document.getElementById("ficon").innerHTML = M.icon("rule-bloat", 36);
+document.querySelectorAll(".skn").forEach(x => { const s = METACOG.byCode[x.dataset.code], h = METACOG.skillHref(s.code); x.innerHTML = `<a href="${h}#rule">${METACOG.lang === "en" ? s.en : s.ru}</a>`; });
+</script></body></html>
