@@ -67,7 +67,6 @@ window.METACOG = {
     shinn2023: { cite: "Shinn et al. 2023", year: 2023, rel: "agent" },
     maniscalco2012: { cite: "Maniscalco & Lau 2012", year: 2012, rel: "human" },
     leesee2004: { cite: "Lee & See 2004", year: 2004, rel: "pair" },
-    pitre2025: { cite: "Pitre, Ramakrishnan & Wang 2025", year: 2025, rel: "agent" },
     moore2025: { cite: "Moore et al. 2025", year: 2025, rel: "llm" , url: "https://arxiv.org/abs/2504.18412" },
     fanous2025: { cite: "Fanous et al. 2025 (SycEval, AIES)", year: 2025, rel: "llm", url: "https://arxiv.org/abs/2502.08177" },
     hong2025: { cite: "Hong et al. 2025 (SYCON-Bench, Findings EMNLP)", year: 2025, rel: "llm", url: "https://arxiv.org/abs/2505.23840" },
