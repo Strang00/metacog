@@ -253,6 +253,17 @@
   M.live = () => window.METACOG_BENCH.traps.filter(t => !t.retired);  // снятые ловушки — вне итогов
   // «Как читать замер» — один бокс под карточкой замера
   M.trapsWord = n => n % 10 === 1 && n % 100 !== 11 ? "ловушка" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "ловушки" : "ловушек";
+  // правила ядра v4.15 — карточка под правилом навыка
+  M.v415 = () => {
+    const V = window.METACOG_V415, m = M.here.match(/^skills\/([a-z0-9-]+)\.html$/); if (!V || !m) return;
+    const sk = (window.METACOG.skills || []).find(s => s.slug === m[1]); if (!sk || !V[sk.code]) return;
+    const h = document.getElementById("rule"); if (!h) return;
+    let last = h.nextElementSibling; while (last && last.nextElementSibling && last.nextElementSibling.classList.contains("card") && /only-(ru|en)/.test(last.nextElementSibling.className)) last = last.nextElementSibling;
+    const en = M.lang === "en", esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const items = V[sk.code].map(v => `<li style="margin:6px 0">${esc(en ? v.en : v.ru)}<br><span class="small muted">${en ? "Basis" : "Основание"}: ${esc(en ? v.why_en : v.why)}</span></li>`).join("");
+    last.insertAdjacentHTML("afterend", `<div class="card" id="v415" translate="no" style="border-left:4px solid var(--star)"><div class="rulehead"><b>${en ? "New in our rules v4.15 · 2 Dec 2026" : "Новое в наших правилах v4.15 · 02.12.2026"}</b> <span class="tag">${en ? "draft · not yet measured" : "черновик · замером не проверено"}</span></div><ul style="padding-left:18px;margin:6px 0">${items}</ul><p class="small muted" style="margin:4px 0 0">${en ? "Introduced after the audit and fact-check of 2 Dec. The measurement on this site covers our rules up to v4.14; v4.15 has not been re-measured yet." : "Введено по итогам аудита и фактчека 02.12. Замер на сайте относится к нашим правилам до v4.14; v4.15 ещё не перезамерена."}</p></div>`);
+  };
+  document.addEventListener("DOMContentLoaded", () => M.v415());
   M.howto = code => {
     const B = window.METACOG_BENCH, CF = window.METACOG_CONFIGS; if (!B || !CF) return "";
     const ts = M.live().filter(t => t.skill === code), n = ts.length * B.reps, cnt = k => ts.reduce((a, t) => a + t[k].filter(Boolean).length, 0);
