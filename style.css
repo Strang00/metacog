@@ -200,3 +200,5 @@ html.en .only-ru,html:not(.en) .only-en,html.en .alt-en{display:none!important}
 @media(max-width:640px){.ftab td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--muted);font-size:12.5px}}
 /* подсказки про наведение — только там, где есть мышь */
 @media(hover:none){.hov{display:none}}
+/* на навыке карточка «ловит сбой» — цветом шапки сбоя */
+.failcard{background:color-mix(in srgb,#E0A030 16%,var(--card));border-color:color-mix(in srgb,#E0A030 45%,var(--line))}.failcard .who{color:color-mix(in srgb,#A86A00 85%,var(--ink))!important}

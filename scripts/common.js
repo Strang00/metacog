@@ -4,7 +4,7 @@
   // корень сайта — по адресу этого скрипта (scripts/common.js); страницы разделов: skills/<slug>.html, failures/<slug>.html
   M.base = (() => { const s = document.currentScript && document.currentScript.src; return s ? s.replace(/scripts\/common\.js(\?.*)?$/, "") : ""; })();
   M.u = p => M.base + p;
-  M.key = h => { let p = new URL(h, location.href).href.split(/[?#]/)[0]; if (M.base && p.startsWith(M.base)) p = p.slice(M.base.length); if (p === "" || p.endsWith("/")) p += "index.html"; return p; };
+  M.key = h => { let p = new URL(h, location.href).href.split(/[?#]/)[0]; if (M.base && p.startsWith(M.base)) p = p.slice(M.base.length); if (p === "" || p.endsWith("/")) p += "index.html"; else if (!/\.[a-z]+$/.test(p)) p += ".html"; return p; };  // Pages отдаёт и …/about без .html
   M.here = M.key(location.href);
   const NS = "http://www.w3.org/2000/svg";
   // язык: EN по умолчанию; ?lang=ru|en в адресе — главнее, выбор запоминается.
@@ -162,9 +162,11 @@
   // 1) завести сайт на goatcounter.com, 2) в настройках включить «Allow adding visitor counts on your website», 3) вписать код ниже.
   M.goat = "metacog";  // например "metacog" → https://metacog.goatcounter.com
   M.goatOn = () => !!M.goat && /^https?:$/.test(location.protocol);
-  M.views = path => fetch(`https://${M.goat}.goatcounter.com/counter/${encodeURIComponent(path)}.json`).then(r => r.ok ? r.json() : null).then(j => j && j.count).catch(() => null);
+  M.gcPath = p => p.replace(/[?#].*$/, "").replace(/(^|\/)([^/.]+)$/, "$1$2.html").replace(/index\.html$/, "");  // без ?lang=, …/x = …/x.html, …/index.html = …/: одна страница — один адрес
+  M.views = path => fetch(`https://${M.goat}.goatcounter.com/counter/${encodeURIComponent(M.gcPath(path))}.json`).then(r => r.ok ? r.json() : null).then(j => j && j.count).catch(() => null);
   M.showViews = () => {
     if (!M.goatOn()) return;
+    window.goatcounter = Object.assign(window.goatcounter || {}, { path: p => M.gcPath(p) });  // …/index.html и …/ — одна страница
     const s = document.createElement("script"); s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${M.goat}.goatcounter.com/count`; document.head.appendChild(s);
     const lbl = document.querySelector(".kindlbl");  // на странице навыка или сбоя — число рядом с подписью типа
     if (lbl) M.views(location.pathname).then(n => { if (n) lbl.insertAdjacentHTML("beforeend", ` <span class="vw" title="просмотры">· 👁 ${n}</span>`); });
@@ -196,7 +198,7 @@
     // строкой после подвала страницы, а не внутри: иначе меняется ключ перевода подвала
     if (ft && !document.querySelector(".site-foot")) ft.insertAdjacentHTML("afterend", `<footer class="site-foot cp">${cp}</footer>`);
     else if (wr && !ft && !document.querySelector(".site-foot")) wr.insertAdjacentHTML("beforeend", `<footer class="site-foot">${cp}</footer>`);
-    if (top) top.outerHTML = `<header class="site"><div class="row"><a class="brand" href="${M.u("index.html")}">metacog</a><span class="ver">${M.version}</span>
+    if (top) top.outerHTML = `<header class="site"><div class="row"><a class="brand" href="${M.u(location.protocol === "file:" ? "index.html" : "")}">metacog</a><span class="ver">${M.version}</span>
       <nav class="links" aria-label="Разделы сайта">${M.PAGES.map(item).join("")}</nav>
       <span class="langsw" role="group" aria-label="Language" translate="no"><a href="?lang=en"${M.lang === "en" ? ' class="on" aria-current="true"' : ""} onclick="METACOG.setLang('en');return false">EN</a><a href="?lang=ru"${M.lang === "ru" ? ' class="on" aria-current="true"' : ""} onclick="METACOG.setLang('ru');return false">RU</a></span>
       <details><summary>Меню ☰</summary><nav class="menu" aria-label="Разделы сайта">${M.PAGES.map(item).join("")}</nav></details></div></header>`;
