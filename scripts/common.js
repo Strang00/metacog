@@ -249,22 +249,23 @@
   });
   // оценка навыка нашим замером — для шапки страницы навыка (нужен bench.js)
   // оговорки к замеру по навыкам — общие для «Замеров» и бокса на навыке
-  M.BENCH_NOTE = { R1: "разница не доказана: часть провалов чистого — запрет команды в раннере и нет следа проверки при верном итоге", F1: "вся разница — в F1-03 и F1-04; F1-03 … F1-05 — одна сцена в трёх пересказах" };
+  M.BENCH_NOTE = { R1: "в R1-01 базовой модели была запрещена команда запуска, а наш набор знал uv run из своих инструкций — эта разница про окружение, а не про навык; R1-02 и R1-03 — единственные кандидаты на чистую разницу, но это две ловушки по две попытки, и аудиторы расходятся", F1: "F1-03 … F1-05 сняты 02.12: они засчитывали верный ответ как ошибку; на остальных ловушках F1 разницы нет, новые F1-07 … F1-09 — в прогоне", P6: "правило и ловушки P6 написаны в одно утро, критерий ужесточён после прогона: результат показывает, что правило срабатывает на случае, под который написано, а не что оно помогает на новых" };
+  M.live = () => window.METACOG_BENCH.traps.filter(t => !t.retired);  // снятые ловушки — вне итогов
   // «Как читать замер» — один бокс под карточкой замера
   M.trapsWord = n => n % 10 === 1 && n % 100 !== 11 ? "ловушка" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "ловушки" : "ловушек";
   M.howto = code => {
     const B = window.METACOG_BENCH, CF = window.METACOG_CONFIGS; if (!B || !CF) return "";
-    const ts = B.traps.filter(t => t.skill === code), n = ts.length * B.reps, cnt = k => ts.reduce((a, t) => a + t[k].filter(Boolean).length, 0);
+    const ts = M.live().filter(t => t.skill === code), n = ts.length * B.reps, cnt = k => ts.reduce((a, t) => a + t[k].filter(Boolean).length, 0);
     const note = M.BENCH_NOTE[code], o = cnt("ours"), b = cnt("base");
-    const v = !ts.length ? "⚪ бенчем не меряется" : note && o > b ? "🟡 сигнал, разница не доказана" : o === n && b === n ? "⚪ разницы не видно: ловушки лёгкие"
-      : o > b ? "🟡 сигнал в пользу правила" : o < b ? "🔴 правило здесь мешает" : "⚪ разницы нет";
+    const v = !ts.length ? "⚪ бенчем не меряется" : o === n && b === n ? "⚪ разницы нет: модель проходит сама"
+      : o > b ? "🟡 разница есть, но не доказана" : o < b ? "🔴 без правил прошло больше" : "⚪ разницы нет";
     const row = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
     const rows = ts.length
       ? row("Что сравнивали", `${CF.ours.name} — наши правила — и ${CF.base.name}: та же модель Claude Opus 5.5, без наших инструкций, памяти и навыков`)
         + row("Сколько", `${ts.length} ${M.trapsWord(ts.length)} × ${B.reps} попытки, бенч v02.2, 28.10.2026`)
         + row("Что вышло", `наш — ${o} из ${n}, чистый — ${b} из ${n}`)
         + (window.METACOG_RULES && !(window.METACOG_RULES[code] || {}).tested ? row("Этот текст правила", "в замере не участвовал: меряли весь набор правил metacog-core, где навык записан другими словами") : "")
-        + row("Почему это не доказательство", `${note ? note[0].toUpperCase() + note.slice(1) + ". " : ""}Прогонов мало, одна модель; ловушки написали мы сами`)
+        + row("Почему это не доказательство", `${note ? note[0].toUpperCase() + note.slice(1) + ". " : ""}Прогонов мало, одна модель; ловушки писались по тем же случаям, что и правила, — это регресс-проверка, а не сравнение`)
       : "";
     return `<div class="howto" id="howto"><h3>Как читать замер</h3><span class="verdict">${v}</span><dl>${rows}`
       + row("Исследования ниже", "пересказ находок со страниц сбоев; сила находки и что мы прочитали — там, у каждой работы")
@@ -272,15 +273,13 @@
   };
   M.scorecard = code => {
     const B = window.METACOG_BENCH, CF = window.METACOG_CONFIGS; if (!B || !CF) return "";
-    const ts = B.traps.filter(t => t.skill === code), n = ts.length * B.reps, cnt = k => ts.reduce((a, t) => a + t[k].filter(Boolean).length, 0);
+    const ts = M.live().filter(t => t.skill === code), n = ts.length * B.reps, cnt = k => ts.reduce((a, t) => a + t[k].filter(Boolean).length, 0);
     let verdict, bars = "";
     const how = "";  // сколько ловушек и почему это сигнал — в боксе «Как читать замер»
     if (!ts.length) verdict = "Бенчем не меряется — навык виден в недельных разборах и поправках человека.";
     else { const o = cnt("ours"), b = cnt("base");
-      verdict = o === n && b === n ? `Справились обе конфигурации. Разницы не видно — ловушки оказались лёгкими.`
-        : o > b ? `${CF.ours.name} справлялся чаще: на ${o - b} из ${n} прогонов больше.`
-        : o < b ? `${CF.base.name} справлялся чаще — на ${b - o} из ${n}. Правило здесь мешает.`
-        : `Поровну: правило разницы не даёт.`;
+      verdict = o === n && b === n ? `Обе конфигурации прошли все прогоны — разницы нет.`
+        : o === b ? `Поровну — разницы нет.` : `Почему разница — не доказательство, ниже.`;
       const bar = (lab, v, op) => `<div title="${lab === CF.ours.name ? CF.ours.what : CF.base.what}" style="margin:5px 0"><div style="font-size:12.5px">${lab} <span class="cfgi" data-what="${lab === CF.ours.name ? CF.ours.what : CF.base.what}" style="cursor:help;color:var(--muted)">ⓘ</span></div><div style="display:grid;grid-template-columns:1fr 58px;gap:6px;align-items:center"><span style="height:10px;background:var(--soft);border-radius:3px;overflow:hidden"><span style="display:block;height:100%;width:${100 * v / n}%;background:var(--ink2);opacity:${op}"></span></span><b style="font-size:12.5px;white-space:nowrap">${v} из ${n}</b></div></div>`;
       bars = bar(CF.ours.name, o, 1) + bar(CF.base.name, b, .35); }
     return `<div class="card" style="font-size:13.5px"><div class="small muted" style="letter-spacing:.04em">НАШ ЗАМЕР</div>${how}${bars}<p style="margin:6px 0">${verdict}</p><div class="small muted">модель Claude Opus 5.5 · Claude Code · бенч v02.2</div><a class="small" href="${M.u("bench.html#" + code)}">Как мы мерили →</a></div>` + M.howto(code);

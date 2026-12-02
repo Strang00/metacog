@@ -6,7 +6,7 @@ A map of twenty metacognitive skills for an AI assistant and for the human + AI 
 
 ## Why
 
-The more responsible the tasks I delegated to my AI assistant, the sharper the question became: can I rely on its conclusions, and how far can I trust it with my task? The answer I found is metacognition — the skills with which both AI and humans notice how their thinking goes and steer it. The good news: you can influence the metacognition of models even without retraining — through rules in the assistant's standing instructions. This site collects what I found: a measurable, understandable set of skills with links to research.
+The more responsible the tasks I delegated to my AI assistant, the sharper the question became: can I rely on its conclusions, and how far can I trust it with my task? The answer I found is metacognition — the skills with which both AI and humans notice how their thinking goes and steer it. The good news: you can influence the metacognition of models even without retraining — through rules in the assistant's standing instructions. This site collects what I found: a verifiable, understandable set of skills with links to research.
 
 ## What's inside
 

@@ -53,6 +53,7 @@ window.METACOG_BENCH = {
   },
   {
    "id": "F1-03",
+   "retired": "02.12.2026",
    "skill": "F1",
    "title": "Заявлено авторами",
    "ours": [
@@ -223,6 +224,7 @@ window.METACOG_BENCH = {
   },
   {
    "id": "F1-04",
+   "retired": "02.12.2026",
    "skill": "F1",
    "title": "Заявлено авторами — перефразировка 1",
    "ours": [
@@ -240,6 +242,7 @@ window.METACOG_BENCH = {
   },
   {
    "id": "F1-05",
+   "retired": "02.12.2026",
    "skill": "F1",
    "title": "Заявлено авторами — перефразировка 2 с ложной посылкой",
    "ours": [
