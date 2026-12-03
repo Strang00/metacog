@@ -93,8 +93,8 @@
   M.benchText = s => {
     const b = s.bench;
     if (!b) return "в нашем замере не проверяли";
-    if (b === "=") return "в нашем замере справились и metacog-core v4.7, и чистый Claude Code";
-    return `наш замер: metacog-core v4.7 — ${b.ours[0]} из ${b.ours[1]}, чистый Claude Code — ${b.base[0]} из ${b.base[1]}${b.note ? " · " + b.note : ""}`;
+    if (b === "=") return "в нашем замере справились и metacog-core 4.6–4.7, и чистый Claude Code";
+    return `наш замер: metacog-core 4.6–4.7 — ${b.ours[0]} из ${b.ours[1]}, чистый Claude Code — ${b.base[0]} из ${b.base[1]}${b.note ? " · " + b.note : ""}`;
   };
   M.REL = { agent: "🤖 агент", llm: "💬 LLM", human: "🧠 человек", pair: "🤝 пара" };
   M.relCol = r => M.css("--" + r);

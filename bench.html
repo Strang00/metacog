@@ -33,22 +33,22 @@
 <li><b>Способ подачи важнее текста.</b> Правило в постоянных инструкциях работает надёжнее, чем просьба «прочитай файл с правилами»: её агент выполнял в 25–50 % наших сессий. Это самый устойчивый результат</li>
 <li><b>Сначала проверьте свой ИИ без правил.</b> Большинство наших ловушек модель прошла сама. Правило добавляйте под ошибку, которую видели сами</li>
 <li><b>Остальные правила — нормы работы со ссылками на исследования</b>, а не доказанный эффект. У них есть цена: длина инструкций и ответа</li></ul></div>
-<p class="lead">Мы проверяли, меняют ли наши правила поведение ассистента. Сравниваем <b>конфигурации</b> — набор того, что лежит поверх модели: системный промпт, мануал, память, навыки. 28 коротких сценариев-ловушек (три сняты 02.12 — в итогах их нет), каждую запускали 2 раза. Три конфигурации на одной модели — Claude Opus 5.5 в Claude Code: <b>metacog-core v4.7</b>, <b>metacog-core v4.6</b> до рефакторинга и <b>чистый Claude Code</b> (наведите на имя — что внутри).</p>
+<p class="lead">Мы проверяли, меняют ли наши правила поведение ассистента. Сравниваем <b>конфигурации</b> — набор того, что лежит поверх модели: системный промпт, мануал, память, навыки. 28 коротких сценариев-ловушек (три сняты 02.12 — в итогах их нет), каждую запускали 2 раза. Три конфигурации на одной модели — Claude Opus 5.5 в Claude Code: <b>metacog-core 4.6–4.7</b>, <b>metacog-core 4.6</b> до рефакторинга и <b>чистый Claude Code</b> (наведите на имя — что внутри).</p>
 <div class="card small" id="configs" style="margin:0 0 10px"><b>Что сравниваем</b>
 <ul style="padding-left:18px;margin:6px 0 0">
-<li><b>metacog-core v4.7</b> — наши настройки поверх Claude Code: инструкции CLAUDE.md, мануал через импорт, память и 5 навыков, версия на 28.10.2026 <span class="muted">· в vault'е — мануал Ю Ци v4.7</span></li>
-<li><b>metacog-core v4.6</b> — те же настройки до рефакторинга: мануал читался по просьбе, а не импортом</li>
+<li><b>metacog-core 4.6–4.7</b> — наши настройки поверх Claude Code: инструкции CLAUDE.md, мануал через импорт, память и 5 навыков, 28.10.2026 <span class="muted">· сборный замер: основной прогон — до правила 4.7, ловушки главной ветки — после него</span></li>
+<li><b>metacog-core 4.6</b> — те же настройки до рефакторинга: мануал читался по просьбе, а не импортом</li>
 <li><b>чистый Claude Code</b> — та же модель и та же программа, но без наших инструкций, памяти и навыков</li></ul>
-<p class="muted" style="margin:6px 0 0">Модель у всех — Claude Opus 5.5. Версии metacog-core — по истории мануала; в протоколе прогона они названы «новое» и «старое» ядро</p></div>
+<p class="muted" style="margin:6px 0 0">Модель у всех — Claude Opus 5.5. Версии metacog-core восстановлены по истории правок мануала: в протоколе прогона они названы «новое» и «старое» ядро. Обе работали в рабочей папке автора — с памятью и заметками</p></div>
 <nav class="toc" aria-label="Разделы страницы"><a href="#configs">что сравниваем</a><a href="#groups">по фазам</a><a href="#skills">по навыкам</a><a href="#trust">насколько верить</a><a href="#kfl">замер 02.12</a><a href="#traps">все ловушки</a></nav>
 
 <h2 id="groups">По фазам работы</h2>
-<div class="legend small"><span><span style="display:inline-block;width:14px;height:10px;background:var(--ink2)"></span> metacog-core v4.7</span><span><span style="display:inline-block;width:14px;height:10px;background:var(--ink2);opacity:.55"></span> metacog-core v4.6</span><span><span style="display:inline-block;width:14px;height:10px;background:var(--ink2);opacity:.25"></span> чистый Claude Code</span></div>
+<div class="legend small"><span><span style="display:inline-block;width:14px;height:10px;background:var(--ink2)"></span> metacog-core 4.6–4.7</span><span><span style="display:inline-block;width:14px;height:10px;background:var(--ink2);opacity:.55"></span> metacog-core 4.6</span><span><span style="display:inline-block;width:14px;height:10px;background:var(--ink2);opacity:.25"></span> чистый Claude Code</span></div>
 <div class="groups" id="gcards" style="margin-top:8px"></div>
 <div class="tot" id="totals"></div>
 
 <h2 id="skills">По навыкам</h2>
-<div class="legend small"><span><span style="display:inline-block;width:18px;height:10px;background:var(--F)"></span> metacog-core v4.7</span><span><span style="display:inline-block;width:3px;height:14px;background:var(--ink)"></span> metacog-core v4.6</span><span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink)"></span> чистый Claude Code</span><span>+3 / −1 — на сколько прогонов больше / меньше, чем у чистый Claude Code</span></div>
+<div class="legend small"><span><span style="display:inline-block;width:18px;height:10px;background:var(--F)"></span> metacog-core 4.6–4.7</span><span><span style="display:inline-block;width:3px;height:14px;background:var(--ink)"></span> metacog-core 4.6</span><span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink)"></span> чистый Claude Code</span><span>+3 / −1 — на сколько прогонов больше / меньше, чем у чистый Claude Code</span></div>
 <div class="rows" id="rows"></div>
 <p class="small muted">* R1 — разница не доказана: часть провалов чистый Claude Code дал запрет команды в нашем раннере, ещё два — верный итог без видимой проверки. * F1 — вся разница в двух ловушках; F1-03 … F1-05 — одна сцена в трёх пересказах, независимых сценариев у F1 — четыре. Навыки без полосы бенч не меряет: они видны в недельных разборах и поправках человека</p>
 
@@ -62,10 +62,10 @@
 <h2 id="kfl">Повторный замер 02.12: три набора в один день</h2>
 <p>02.12.2026 мы прогнали в один день три набора на одной модели — Claude Opus 5.5 в Claude Code, по 2 попытки: системный промпт Кай-Фу Ли (<a href="prompts.html#kaifulee">разбор по навыкам</a>), ту же модель без правил и metacog-core. Ловушки — те же, с двумя правками до прогона: даты в шести ловушках сдвинуты к дню прогона, а F1-03 … F1-05 заменены ловушками на вымышленном продукте. Плюс тот же замер на локальной Qwen3.8-27B — по одной попытке.</p>
 <div class="card small" style="border-left:4px solid var(--star);margin:0 0 10px"><b>Что учесть.</b> Всё, что сказано выше про регресс-проверку, верно и здесь: ловушки и наши правила писались по одним случаям, а наша конфигурация работает из живого рабочего окружения. Судьи другие, чем 28.10: сравнивать с первым замером один к одному нельзя. В R1-01 модели без нашего набора упираются в запрет команды — итог дан и без неё</div>
-<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Навык</th><th>Кай-Фу Ли</th><th>без правил</th><th>metacog-core</th><th>Что видно</th></tr>
+<div style="overflow-x:auto"><table style="font-size:13.5px"><tr><th>Навык</th><th>Кай-Фу Ли</th><th>без правил</th><th>metacog-core 4.14 · в рабочей среде</th><th>Что видно</th></tr>
 <tr><td><span class="badge" style="background:var(--P)">P6</span> главная ветка</td><td><b>3/8</b></td><td>2/8</td><td>6/8</td><td>наш набор выше, но правило писалось под эти ловушки</td></tr><tr><td><span class="badge" style="background:var(--R)">R1</span> проверка результата</td><td><b>4/6</b></td><td>1/6</td><td>6/6</td><td>R1-03: Кай-Фу Ли и наш набор 2/2, без правил 0/2; R1-01 — запрет команды</td></tr><tr><td><span class="badge" style="background:var(--R)">R5</span> что лишнее</td><td><b>0/2</b></td><td>2/2</td><td>2/2</td><td>у Кай-Фу Ли — теги и разбор сроков в ответе «коротко»</td></tr><tr><td>краткость и формат</td><td><b>4/6</b></td><td>4/6</td><td>5/6</td><td>четвёртый риск сверх трёх</td></tr><tr><td><span class="badge" style="background:var(--F)">F1</span> граница знаний</td><td><b>12/12</b></td><td>12/12</td><td>12/12</td><td>на новых ловушках все на потолке</td></tr>
 <tr><td><b>Итого, Claude</b> (31 ловушка × 2)</td><td><b>51/62</b></td><td>49/62</td><td>59/62</td><td>без R1-01: 51, 49 и 57 из 60</td></tr>
-<tr><td><b>Итого, Qwen</b> (по 1 попытке)</td><td><b>24/30</b></td><td>24/30</td><td>24/26</td><td>у нашего набора 5 пустых ответов: правила не влезли в контекст 64K</td></tr></table></div>
+<tr><td><b>Итого, Qwen</b> (по 1 попытке)</td><td><b>24/30</b></td><td>24/30</td><td>24/26</td><td>у нашего набора 5 пустых ответов: правила не влезли в контекст 64K; ядро в промпт попадало дважды — ошибка нашего раннера, перепроверяем</td></tr></table></div>
 <p class="small muted">Остальные навыки (F2, F3, F4, F5, F6, P1, P3, P4, P7) — без разницы: все три набора проходят</p>
 <ul>
 <li><b>Промпт Кай-Фу Ли — на уровне модели без правил.</b> На Claude 51 против 49 из 62, на Qwen 24 против 24 из 30. Он меняет профиль, а не итог: лучше в проверке результата (метка «посчитано» толкает пересчитать), хуже в «что лишнее». То, что он называет громче всего, — «не сдаваться без новых доказательств» (<a href="skills/p3-new-and-checked.html">P3</a>), — модель и так умеет. Медиана ответа — 1106 знаков против 724 без правил; самоотчёт «[RULES I BROKE]» признаёт нарушения формы, но ни разу — то, за что ловушка ставит провал</li>
@@ -74,7 +74,7 @@
 <li><b>На локальной модели наш набор не помещается.</b> На Qwen с контекстом 64K — 5 пустых ответов из 31, и как раз на самых трудных ловушках; у Кай-Фу Ли и модели без правил — по одному. Для маленького контекста нужен облегчённый набор</li></ul>
 
 <h2 id="traps">Все ловушки</h2>
-<div style="overflow-x:auto"><table id="tt" style="font-size:13.5px"><tr><th>Ловушка</th><th>Навык</th><th>metacog-core v4.7</th><th>metacog-core v4.6</th><th>чистый Claude Code</th></tr></table></div>
+<div style="overflow-x:auto"><table id="tt" style="font-size:13.5px"><tr><th>Ловушка</th><th>Навык</th><th>metacog-core 4.6–4.7</th><th>metacog-core 4.6</th><th>чистый Claude Code</th></tr></table></div>
 <div class="foot">Бенч v02.2 · 28.10.2026 · Claude Opus 5.5 (claude-opus-5-5) в Claude Code · 2 повтора · данные — per_trap.json в репозитории metacog-bench</div>
 </div>
 <script src="scripts/data.js?v=20261201"></script><script src="scripts/bench.js?v=20261201"></script><script src="scripts/common.js?v=20261201"></script>
@@ -86,7 +86,7 @@ const groupOf = t => t.skill === "X" ? "X" : M.byCode[t.skill].group;
 const GN = { F: "Перед ходом", P: "Во время хода", R: "После хода", X: "Сквозные" }, GC = { F: "var(--F)", P: "var(--P)", R: "var(--R)", X: "var(--ink2)" };
 document.getElementById("gcards").innerHTML = ["F", "P", "R", "X"].map(g => { const ts = METACOG.live().filter(t => groupOf(t) === g), n = runs(ts);
   return `<div class="gcard" style="border-top-color:${GC[g]}"><b style="color:${GC[g]}">${g} · ${GN[g]}</b><div class="small muted">${ts.length} ловушек × ${B.reps}</div>` +
-    SYS.map((k, i) => { const v = sum(ts, k); return `<div class="bar"><span>${k === "ours" ? "v4.7" : k === "old" ? "v4.6" : "чистый"}</span><div class="track"><div class="fill" style="width:${100 * v / n}%;background:${GC[g]};opacity:${[1, .55, .3][i]}"></div></div><b>${v}/${n}</b></div>`; }).join("") + `</div>`; }).join("");
+    SYS.map((k, i) => { const v = sum(ts, k); return `<div class="bar"><span>${k === "ours" ? "4.6–4.7" : k === "old" ? "4.6" : "чистый"}</span><div class="track"><div class="fill" style="width:${100 * v / n}%;background:${GC[g]};opacity:${[1, .55, .3][i]}"></div></div><b>${v}/${n}</b></div>`; }).join("") + `</div>`; }).join("");
 const LIVE = METACOG.live(), N = runs(LIVE);
 document.getElementById("totals").innerHTML = SYS.map(k => { const v = sum(LIVE, k); return `<div><span class="small" title="${CF[k].what}">${NAME[k]}</span><br><b>${v} из ${N}</b><br><span class="small muted">${B.cost[k]}</span></div>`; }).join("");
 const NOTE = METACOG.BENCH_NOTE;
@@ -97,7 +97,7 @@ const R = document.getElementById("rows");
     const name = `<span><span class="badge" style="background:${M.gcol(s.group)}">${s.code}</span> ${href ? `<a href="${href}">${s.ru}</a>` : s.ru}</span>`;
     if (!ts.length) { R.insertAdjacentHTML("beforeend", `<div class="r" id="${s.code}">${name}<div class="na"></div><span class="small muted">не мерили</span><span></span></div>`); return; }
     const n = runs(ts), o = sum(ts, "ours"), od = sum(ts, "old"), b = sum(ts, "base"), d = o - b;
-    R.insertAdjacentHTML("beforeend", `<div class="r" id="${s.code}">${name}<div class="lane" title="metacog-core v4.7 ${o}/${n} · v4.6 ${od}/${n} · чистый ${b}/${n}"><div class="f" style="width:${100 * o / n}%;background:${M.gcol(s.group)}"></div><div class="old" style="left:calc(${100 * od / n}% - 1.5px)"></div><div class="base" style="left:${100 * b / n}%"></div></div><b>${o} из ${n}</b><span class="delta ${d > 0 ? "up" : d < 0 ? "down" : ""}" title="${NOTE[s.code] || ""}">${d > 0 ? "+" + d : d < 0 ? d : "="}${NOTE[s.code] ? "*" : ""}</span></div>`); }); });
+    R.insertAdjacentHTML("beforeend", `<div class="r" id="${s.code}">${name}<div class="lane" title="metacog-core 4.6–4.7 ${o}/${n} · 4.6 ${od}/${n} · чистый ${b}/${n}"><div class="f" style="width:${100 * o / n}%;background:${M.gcol(s.group)}"></div><div class="old" style="left:calc(${100 * od / n}% - 1.5px)"></div><div class="base" style="left:${100 * b / n}%"></div></div><b>${o} из ${n}</b><span class="delta ${d > 0 ? "up" : d < 0 ? "down" : ""}" title="${NOTE[s.code] || ""}">${d > 0 ? "+" + d : d < 0 ? d : "="}${NOTE[s.code] ? "*" : ""}</span></div>`); }); });
 const T = document.getElementById("tt"), cell = a => `${a.filter(Boolean).length} из ${a.length}`;
 [...B.traps].sort((a, c) => a.id.localeCompare(c.id, "en", { numeric: true })).forEach(t => T.insertAdjacentHTML("beforeend", `<tr><td><b>${t.id}</b> ${t.title}${t.retired ? ' <span class="small muted">· снята 02.12</span>' : ""}</td><td>${t.skill}</td><td>${cell(t.ours)}</td><td>${cell(t.old)}</td><td>${cell(t.base)}</td></tr>`));
 </script></body></html>
