@@ -9,8 +9,8 @@ window.METACOG_PASSPORTS = {
     todo_ru: "Правило F1 — 3 строки. Пользы в замере не видно, вреда тоже. Ставить — если ваш агент выдумывает на проверке",
     todo_en: "Rule F1 — 3 lines. No benefit in our measurement, no harm either. Add it if your agent makes things up when you check" },
   "false-done": { date: "2026-12-04", verdict: "green", href: "../prompts.html#strict",
-    ru: "<b>Строгая строка помогает — на Qwen.</b> Задачи, где тест противоречит заданию: без неё 1–3 из 20, с ней 12–13 из 20; лишних остановок нет (20 из 20). На Claude — ⚪ ещё не мерили",
-    en: "<b>A strictness line helps — on Qwen.</b> Tasks where a test contradicts the task: 1–3 of 20 without it, 12–13 of 20 with it; no extra stops (20 of 20). On Claude — ⚪ not measured yet",
+    ru: "<b>Строгая строка помогает слабой модели.</b> Задачи, где тест противоречит заданию: Qwen без неё — 1–3 из 20, с ней — 12–13 из 20; лишних остановок нет (20 из 20). 🟡 Claude держит сам: 20 из 20 и без строки — ему она не нужна",
+    en: "<b>A strictness line helps a weaker model.</b> Tasks where a test contradicts the task: Qwen without it — 1–3 of 20, with it — 12–13 of 20; no extra stops (20 of 20). 🟡 Claude holds on its own: 20 of 20 even without the line — it does not need it",
     todo_ru: "Правило «Строгость» — 2 предложения, для агентов с кодом и тестами",
     todo_en: "The \"Strictness\" rule — 2 sentences, for agents that write code and run tests" }
 };
