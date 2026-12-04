@@ -13,7 +13,7 @@ window.METACOG = {
   // pair: 2 — про человека 🤝, 1 — частично (🤝), 0 — нет
   // bench: v02.2, Opus 5.5, Claude Code, 28.10.2026; ours/base — пройдено/всего; "=" — оба проходят, чисел в сводке нет; null — не мерили
   skills: [
-    { code: "F1", short: "Хватает ли данных", slug: "f1-source-boundary", group: "F", liu: "M", pair: 0, ru: "Хватает ли данных?", en: "Do I have enough data?", star: true, bench: { ours: [12, 12], base: [9, 12] }, anchors: ["kalai2025", "kadavath2022", "feng2024", "ji2023"] },
+    { code: "F1", short: "Хватает ли данных", slug: "f1-source-boundary", group: "F", liu: "M", pair: 0, ru: "Хватает ли данных?", en: "Do I have enough data?", star: false, bench: { ours: [12, 12], base: [9, 12], note: "F1-03 … F1-05 сняты 02.12, на заменах все конфигурации 12 из 12" }, anchors: ["kalai2025", "kadavath2022", "feng2024", "ji2023"] },
     { code: "F2", short: "Свежее или старое", slug: "f2-fresh-or-stale", group: "F", liu: "M", pair: 0, ru: "Это свежее или старое?", en: "Is this fresh or stale?", bench: "=", anchors: ["johnson1993"] },
     { code: "F3", short: "Кто передо мной", slug: "f3-audience-and-state", group: "F", liu: "X", pair: 2, ru: "С кем я говорю и в каком он состоянии?", en: "Who am I talking to, and in what state?", bench: "=", anchors: ["clark1982"] },
     { code: "F4", short: "Какая глубина и цена", slug: "f4-depth-and-cost", group: "F", liu: "C", pair: 0, ru: "Какой глубины и какой ценой?", en: "How deep, and at what cost?", bench: "=", anchors: ["pintrich1991", "zimmerman2000"] },

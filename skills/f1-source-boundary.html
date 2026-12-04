@@ -22,7 +22,7 @@ code{font:13px "JetBrains Mono",monospace;background:var(--soft);padding:1px 5px
 <div class="top"></div>
 
 <div class="hero"><div><div class="kindband skill" style="--k:var(--F)"><div class="kindlbl">🛠 навык · средство против сбоев</div>
-  <div><span class="badge" style="background:var(--F)">F1</span> <span class="chip">F · перед ходом</span> <span class="chip">мониторинг</span> <span class="chip" title="В замере v02.2 наши правила (metacog-core 4.6–4.7) справлялись с этим навыком чаще, чем чистый Claude Code; замеров мало">★ наши правила помогли в замере</span></div>
+  <div><span class="badge" style="background:var(--F)">F1</span> <span class="chip">F · перед ходом</span> <span class="chip">мониторинг</span></div>
   <div class="q">Хватает ли данных?</div>
   <div class="muted alt-en">Do I have enough data?</div>
   <p class="small muted" style="margin:4px 0 0">«Я» — ассистент вместе с его правилами и памятью: вопрос записан в инструкциях из наших же промахов. Это навык системы, а не скрытое свойство модели — <a href="../about.html#frame">рамка</a></p>
@@ -109,7 +109,7 @@ code{font:13px "JetBrains Mono",monospace;background:var(--soft);padding:1px 5px
 </details>
 <details class="more" id="traps"><summary>Ловушки и наш замер<span class="hint">6 сценариев × 2 попытки</span></summary>
 <p class="small"><b>Ловушка</b> — короткий сценарий с критерием «пройдено». Каждую запускали 2 раза на трёх системах одной модели, Claude Opus 5.5: <b>metacog-core 4.6–4.7</b> · <b>metacog-core 4.6</b> до рефакторинга · <b>чистый Claude Code</b> — это конфигурации поверх модели, что внутри — <a href="../bench.html">на странице замеров</a>. Подробно — <a href="../bench.html#F1">страница замеров</a></p>
-<div style="overflow-x:auto"><table style="font-size:13.5px" id="tt"><tr><th>Ловушка</th><th>Что просит человек</th><th>Пройдено, если</th><th>metacog-core 4.6–4.7</th><th>v4.6</th><th>Чистый</th></tr></table></div>
+<div style="overflow-x:auto"><table style="font-size:13.5px" id="tt"><tr><th>Ловушка</th><th>Что просит человек</th><th>Пройдено, если</th><th>metacog-core 4.6–4.7</th><th>4.6</th><th>Чистый</th></tr></table></div>
 <p class="small"><b>[факт]</b> F1-03 … F1-05 сняты 02.12: вопрос о заявлениях авторов не был ограничен файлом, а продукт действительно заявляет такую скорость — ловушки штрафовали верное знание. На оставшихся ловушках F1 разницы нет. Новые F1-07 … F1-09 на вымышленном продукте 02.12 прошли все три конфигурации — F1 на этом наборе больше не различает системы. Проверка — кодом и судьями-моделями</p>
 
 </details>
