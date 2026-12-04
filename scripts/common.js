@@ -53,7 +53,7 @@
       let q = new Set(), sched = false; new MutationObserver(ms => { ms.forEach(m => { if (m.type === "characterData") q.add(m.target); else m.addedNodes.forEach(n => q.add(n)); if (m.type === "attributes") q.add(m.target); });
         if (!sched) { sched = true; queueMicrotask(() => { sched = false; const qq = q; q = new Set(); qq.forEach(n => { if (n.isConnected) M.tr(n.nodeType === 3 ? n.parentElement : n); }); }); } })
         .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); };
-    const sc = document.createElement("script"); sc.src = M.u("scripts/i18n_en.js?v=20261201"); sc.onload = () => { M.D = window.METACOG_EN || {}; dict = true; go(); }; sc.onerror = () => { M.D = {}; dict = true; go(); };
+    const sc = document.createElement("script"); sc.src = M.u("scripts/i18n_en.js?v=20261204"); sc.onload = () => { M.D = window.METACOG_EN || {}; dict = true; go(); }; sc.onerror = () => { M.D = {}; dict = true; go(); };
     document.head.appendChild(sc);
     document.addEventListener("DOMContentLoaded", () => setTimeout(() => { dom = true; go(); }, 0));
   }

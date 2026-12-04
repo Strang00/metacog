@@ -14,7 +14,7 @@
 <p class="small">Тот же смысл картой — <a href="map.html">связи</a> и <a href="rings.html">кольца</a></p>
 <div class="foot">Данные: карта навыков v02, список сбоев от 30.11.2026</div>
 </div>
-<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261201"></script>
+<script src="../scripts/data.js?v=20261201"></script><script src="../scripts/icons.js?v=20261201"></script><script src="../scripts/idioms.js?v=20261201"></script><script src="../scripts/common.js?v=20261204"></script>
 <script>
 const M = METACOG, T = document.getElementById("ft");
 M.failures.forEach(f => T.insertAdjacentHTML("beforeend", `<tr><td>${M.failLink(f.slug, 24)}<span class="alt-en"><br><span class="small muted">${f.en}</span></span></td><td class="small">${f.def}</td><td class="small">${f.anti}</td><td>${f.skills.map(M.skLink).join(" ")}</td><td class="small muted">${f.basis === "fact" ? "записана в карте" : "наш вывод"}</td></tr>`));
