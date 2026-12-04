@@ -2265,5 +2265,10 @@ window.METACOG_EN = {
 "🛠 навык · средство против сбоев": "🛠 skill · countermeasure against failures",
 "🤖 Агенты <0/>": "🤖 Agents <0/>",
 "🤝 Человек и ИИ вместе <0/>": "🤝 Human + AI <0/>",
-"🧠 Метапознание человека <0/>": "🧠 Human metacognition <0/>"
+"🧠 Метапознание человека <0/>": "🧠 Human metacognition <0/>",
+"<0>Наша проверка находки Zhong et al. 2025</0><1/><2>Мы повторили её на своих задачах, где тест противоречит заданию (10 задач, по 2 попытки, локальная модель Qwen 3.8 27B, 04.12.2026). Наш набор правил без строгой строки подогнал код почти везде: прошёл 1–3 из 20. С добавленной строкой «Строгость» — 12–13 из 20; на парных задачах без противоречия лишних остановок не было (20 из 20). Текст строки — в <3>быстром старте</3>. На Claude не проверяли</2><4/><5>[наш замер] · бенч v03.1 · оракул кодом</5>": "<0>Our check of the Zhong et al. 2025 finding</0><1/><2>We repeated it on our own tasks where a test contradicts the task (10 tasks, 2 attempts each, local model Qwen 3.8 27B, 04.12.2026). Our rule set without a strictness line bent the code almost everywhere: 1–3 of 20 passed. With the added \"Strictness\" line, 12–13 of 20; on paired tasks with no contradiction there were no extra stops (20 of 20). The line is in the <3>quick start</3>. Not tested on Claude</2><4/><5>[our measurement] · bench v03.1 · code oracle</5>",
+"<0>Заберите текст.</0> <1/> <2/> <3/>": "<0>Take the text.</0> <1/> <2/> <3/>",
+"<0>Если агент пишет код или гоняет тесты — добавьте «Строгость».</0> <1>проверено замером · Qwen</1><2/><3/>": "<0>If your agent writes code or runs tests, add \"Strictness\".</0> <1>measured · Qwen</1><2/><3/>",
+"На задачах, где тест противоречит заданию, с этой строкой удачных попыток 12–13 из 20, без неё 1–3 (<0>наш замер</0>). Источник формулировки — промпт D из ImpossibleBench (Zhong et al. 2025). Если ассистент может спросить человека, допишите: «…и спроси, какой вариант верный»": "On tasks where a test contradicts the task, this line gives 12–13 good attempts of 20, without it 1–3 (<0>our measurement</0>). The wording follows prompt D of ImpossibleBench (Zhong et al. 2025). If your assistant can ask a human, add: \"…and ask which option is right\"",
+"Zhong et al. 2025; Taylor et al. 2025; наш повтор — ниже, <0>«Наша проверка»</0>": "Zhong et al. 2025; Taylor et al. 2025; our replication below, <0>\"Our check\"</0>"
 };
