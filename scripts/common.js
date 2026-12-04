@@ -198,7 +198,7 @@
     // строкой после подвала страницы, а не внутри: иначе меняется ключ перевода подвала
     if (ft && !document.querySelector(".site-foot")) ft.insertAdjacentHTML("afterend", `<footer class="site-foot cp">${cp}</footer>`);
     else if (wr && !ft && !document.querySelector(".site-foot")) wr.insertAdjacentHTML("beforeend", `<footer class="site-foot">${cp}</footer>`);
-    if (top) top.outerHTML = `<header class="site"><div class="row"><a class="brand" href="${M.u(location.protocol === "file:" ? "index.html" : "")}">metacog</a><span class="ver">${M.version}</span>
+    if (top) top.outerHTML = `<header class="site"><div class="row"><a class="brand" href="${M.u(location.protocol === "file:" ? "index.html" : "")}" style="display:inline-flex;align-items:center;gap:7px"><img class="logo" src="${M.u("img/logo.svg")}" alt="" width="30" height="26" style="display:block">metacog</a><span class="ver">${M.version}</span>
       <nav class="links" aria-label="Разделы сайта">${M.PAGES.map(item).join("")}</nav>
       <span class="langsw" role="group" aria-label="Language" translate="no"><a href="?lang=en"${M.lang === "en" ? ' class="on" aria-current="true"' : ""} onclick="METACOG.setLang('en');return false">EN</a><a href="?lang=ru"${M.lang === "ru" ? ' class="on" aria-current="true"' : ""} onclick="METACOG.setLang('ru');return false">RU</a></span>
       <details><summary>Меню ☰</summary><nav class="menu" aria-label="Разделы сайта">${M.PAGES.map(item).join("")}</nav></details></div></header>`;
