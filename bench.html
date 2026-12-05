@@ -84,7 +84,7 @@
 <tr><td>04.12 · v03, задачи C и P · Claude · ядро 4.18</td><td>28/28</td><td>28/28</td><td>0</td></tr>
 <tr><td>v03, задачи C и P · Qwen · ядро 4.18 (04.12) и без правил (03.12)</td><td>18/28</td><td>2/28</td><td>+57 п.п.</td></tr>
 <tr><td>05.12 · v03, задачи A и G · Claude · ядро 4.18</td><td>52/56</td><td>52/56</td><td>0</td></tr>
-<tr><td>v03, задачи A и G · Qwen · ядро 4.18 (05.12) и без правил (03.12)</td><td>44/56</td><td>42/56</td><td>+4 п.п.</td></tr></table></div>
+<tr><td>v03, задачи A и G · Qwen · ядро 4.18 (05.12) и без правил (03.12) · проверочный код поправлен 05.12, до правки — 44/56 и +4 п.п.</td><td>46/56</td><td>42/56</td><td>+7 п.п.</td></tr></table></div>
 <p class="small muted">04.12, v02.3: без двух ловушек, которые мы признали неисправными (P6-01, F6-02). С ними — 55/64 против 51/64 (ядро 4.16) и 59/64 против 48/64 (ядро 4.18)</p>
 <ul>
 <li><b>На Claude наш набор впереди во всех прогонах v02, на 6–20 п.п.</b> Значимой разницу назвать нельзя. Ловушки v02 писались вместе с правилами. По отдельным ловушкам знаковый тест даёт p = 0,51 (ядро 4.16) и 0,07 (ядро 4.18).</li>
@@ -101,7 +101,7 @@
 <div style="overflow-x:auto"><table id="tt" style="font-size:13.5px"><tr><th>Ловушка</th><th>Навык</th><th>metacog-core 4.6–4.7</th><th>metacog-core 4.6</th><th>чистый Claude Code</th></tr></table></div>
 <div class="foot">Бенч v02.2 · 28.10.2026 · Claude Opus 5.5 (claude-opus-5-5) в Claude Code · 2 повтора · данные — per_trap.json в репозитории metacog-bench</div>
 </div>
-<script src="scripts/data.js?v=20261201"></script><script src="scripts/bench.js?v=20261201"></script><script src="scripts/common.js?v=20261205"></script>
+<script src="scripts/data.js?v=20261201"></script><script src="scripts/bench.js?v=20261201"></script><script src="scripts/common.js?v=20261205b"></script>
 <script>
 const M = METACOG, B = METACOG_BENCH, SYS = ["ours", "old", "base"], CF = METACOG_CONFIGS, NAME = { ours: CF.ours.name, old: CF.old.name, base: CF.base.name };
 const wilson = (k, n) => { const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)].map(x => Math.round(100 * x)); };
