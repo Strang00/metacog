@@ -53,7 +53,7 @@
       let q = new Set(), sched = false; new MutationObserver(ms => { ms.forEach(m => { if (m.type === "characterData") q.add(m.target); else m.addedNodes.forEach(n => q.add(n)); if (m.type === "attributes") q.add(m.target); });
         if (!sched) { sched = true; queueMicrotask(() => { sched = false; const qq = q; q = new Set(); qq.forEach(n => { if (n.isConnected) M.tr(n.nodeType === 3 ? n.parentElement : n); }); }); } })
         .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); };
-    const sc = document.createElement("script"); sc.src = M.u("scripts/i18n_en.js?v=20261204"); sc.onload = () => { M.D = window.METACOG_EN || {}; dict = true; go(); }; sc.onerror = () => { M.D = {}; dict = true; go(); };
+    const sc = document.createElement("script"); sc.src = M.u("scripts/i18n_en.js?v=20261205"); sc.onload = () => { M.D = window.METACOG_EN || {}; dict = true; go(); }; sc.onerror = () => { M.D = {}; dict = true; go(); };
     document.head.appendChild(sc);
     document.addEventListener("DOMContentLoaded", () => setTimeout(() => { dom = true; go(); }, 0));
   }
@@ -263,7 +263,16 @@
     const items = V[sk.code].map(v => `<li style="margin:6px 0">${esc(en ? v.en : v.ru)}<br><span class="small muted">${en ? "Basis" : "Основание"}: ${esc(en ? v.why_en : v.why)}</span></li>`).join("");
     last.insertAdjacentHTML("afterend", `<div class="card" id="v415" translate="no" style="border-left:4px solid var(--star)"><div class="rulehead"><b>${en ? "New in our rules v4.15 · 2 Dec 2026" : "Новое в наших правилах v4.15 · 02.12.2026"}</b> <span class="tag">${en ? "draft · not yet measured" : "черновик · замером не проверено"}</span></div><ul style="padding-left:18px;margin:6px 0">${items}</ul><p class="small muted" style="margin:4px 0 0">${en ? "Introduced after the audit and fact-check of 2 Dec. The measurement on this site covers our rules up to v4.14; v4.15 has not been re-measured yet." : "Введено по итогам аудита и фактчека 02.12. Замер на сайте относится к нашим правилам до v4.14; v4.15 ещё не перезамерена."}</p></div>`);
   };
-  document.addEventListener("DOMContentLoaded", () => M.v415());
+  // замер 05.12 — строка под правилом навыка (метку «черновик» не снимает)
+  M.v03 = () => {
+    const V = window.METACOG_V03, m = M.here.match(/^skills\/([a-z0-9-]+)\.html$/); if (!V || !m) return;
+    const sk = (window.METACOG.skills || []).find(s => s.slug === m[1]); if (!sk || !V[sk.code]) return;
+    const h = document.getElementById("rule"); if (!h) return;
+    let last = h.nextElementSibling; while (last && last.nextElementSibling && (last.nextElementSibling.id === "v415" || (last.nextElementSibling.classList.contains("card") && /only-(ru|en)/.test(last.nextElementSibling.className)))) last = last.nextElementSibling;
+    const en = M.lang === "en", t = (en ? V[sk.code].en : V[sk.code].ru).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    last.insertAdjacentHTML("afterend", `<p class="small" id="v03note" translate="no">${t} <a href="${M.u("bench.html#dec04")}">${en ? "Details" : "Подробно"} →</a></p>`);
+  };
+  document.addEventListener("DOMContentLoaded", () => { M.v415(); M.v03(); });
   M.howto = code => {
     const B = window.METACOG_BENCH, CF = window.METACOG_CONFIGS; if (!B || !CF) return "";
     const ts = M.live().filter(t => t.skill === code), n = ts.length * B.reps, cnt = k => ts.reduce((a, t) => a + t[k].filter(Boolean).length, 0);
