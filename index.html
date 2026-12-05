@@ -57,12 +57,12 @@
   <ul style="padding-left:20px;margin:0">
   <li><b>Какие правила реально меняют поведение ассистента на той модели, с которой он работает, — а какие лишние или даже вредят?</b> Сравниваем ту же модель без правил и с ними на одних и тех же ловушках и смотрим цену: длину ответа, лишнюю осторожность. Пилот на Claude Opus 5.5: большую часть ловушек модель проходит без правил. Где наш набор прошёл чаще, разница почти вся в ловушках, написанных вместе с правилом, — преимущество правил не доказано (<a href="bench.html">замеры</a>)</li>
   <li><b>Работают ли правила на других моделях и чем они лучше чужих промптов?</b> Те же ловушки — на локальной Qwen и на известных системных промптах. Первый — <a href="bench.html#kfl">промпт Кай-Фу Ли</a>: в сумме на уровне модели без правил</li>
-  <li><b>Какие сбои ИИ не ловит ни один из 20 навыков?</b> Каждый новый сбой из практики превращаем в ловушку и смотрим, нужен ли под него новый навык. Сейчас на разборе <a href="skills/coverage.html#gaps">три пробела карты</a></li>
+  <li><b>Какие сбои ИИ не ловит ни один из 20 навыков?</b> Каждый новый сбой из практики превращаем в ловушку и смотрим, нужен ли под него новый навык. Три пробела карты проверены независимым тестом: Claude закрывает их сам (<a href="skills/coverage.html#gaps">пробелы</a>)</li>
   <li><b>Переносится ли выигрыш с ловушек в реальную работу пары «человек + ИИ»?</b> Строгий A/B-тест в одиночку не поставить, поэтому ведём журнал случаев: где правило поймало ошибку раньше человека, а где не спасло. Первые — <a href="skills/r1-verify-by-measuring.html#case">случаи из жизни</a> на страницах навыков</li></ul>
 <p style="margin:14px 0 0">Ближайшие задачи и идеи на развитие — в <a href="changes.html#plan">«Что нового»</a></p>
 <p id="more" style="margin-top:28px">Словарь, как мы строили карту, рамка и как поучаствовать или связаться со мной — <a href="about.html">в «О проекте»</a></p>
 <div class="foot">metacog v01 · 01.12.2026 · что изменилось — <a href="changes.html">«Что нового»</a></div>
 </div>
-<script src="scripts/data.js?v=20261201"></script><script src="scripts/icons.js?v=20261201"></script><script src="scripts/common.js?v=20261205d"></script><script src="scripts/atlas.js?v=20261201"></script>
+<script src="scripts/data.js?v=20261201"></script><script src="scripts/icons.js?v=20261201"></script><script src="scripts/common.js?v=20261205e"></script><script src="scripts/atlas.js?v=20261201"></script>
 <script>document.addEventListener("DOMContentLoaded", () => { const M = window.METACOG; M.drawLinks(document.getElementById("links"), M.ATLAS()); M.drawAtlasList(document.getElementById("alist")); });</script>
 </body></html>
